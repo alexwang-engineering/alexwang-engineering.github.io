@@ -145,7 +145,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 .ask{margin-bottom:12px}
 .ask-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .ask output{font-weight:650;font-variation-settings:"wdth" 85;white-space:nowrap}
-.demo input[type=range]{padding:0;border:0;accent-color:var(--ink);min-height:32px}
+.demo input[type=range]{margin:0;padding:0;border:0;accent-color:var(--ink);min-height:32px}
 .verdicts{display:grid;grid-template-columns:minmax(0,1fr);margin-top:6px;border-top:1.5px solid var(--ink)}
 .verdict{padding:12px 0;border-bottom:1px solid var(--line)}
 .verdict.wide{grid-column:1/-1}
@@ -167,7 +167,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 .row .btn.small{margin-top:0}
 .btn.small.main{background:var(--ink);color:var(--bg)}
 .btn.small:disabled{opacity:.45;cursor:default}
-.now{font-size:15px;margin-left:auto;white-space:nowrap}
+.onscreen{font-size:15px;margin-left:auto;white-space:nowrap}
 .caption{margin:14px 0 0;padding:12px;border:1.5px solid var(--line);font-size:17px;min-height:4.4em}
 #lec-out h5{margin:14px 0 4px;font-size:15px}
 #lec-out ul{margin:0;padding-left:20px;font-size:15px}
@@ -350,7 +350,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
         <div class="row">
           <button class="btn small main" type="button" id="lec-start">Start</button>
           <button class="btn small" type="button" id="lec-next" disabled>Next slide</button>
-          <span class="now">Slide <b id="lec-n">1</b> on screen</span>
+          <span class="onscreen">Slide <b id="lec-n">1</b> on screen</span>
         </div>
         <p class="caption" id="lec-cap" aria-live="polite">The lecturer's words will appear here.</p>
         <div id="lec-out" aria-live="polite"></div>
