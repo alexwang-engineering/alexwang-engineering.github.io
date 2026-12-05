@@ -157,6 +157,20 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 .verdict p{margin:0;font-size:15px;line-height:1.45}
 .terms{font-size:13px;color:var(--soft);margin:12px 0 0}
 @media(max-width:520px){.verdicts{grid-template-columns:minmax(0,1fr)}}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.swatches button{min-height:44px;padding:0 14px;font:inherit;font-size:15px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.swatches button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#neb-c{display:block;width:100%;height:auto;background:#0d0b1a}
+.say{margin:10px 0 0;font-size:15px;min-height:2.9em}
+.shot{grid-column:1/-1;display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row .btn.small{margin-top:0}
+.btn.small.main{background:var(--ink);color:var(--bg)}
+.btn.small:disabled{opacity:.45;cursor:default}
+.now{font-size:15px;margin-left:auto;white-space:nowrap}
+.caption{margin:14px 0 0;padding:12px;border:1.5px solid var(--line);font-size:17px;min-height:4.4em}
+#lec-out h5{margin:14px 0 4px;font-size:15px}
+#lec-out ul{margin:0;padding-left:20px;font-size:15px}
 .figure-reset{margin:0}
 .band.flush{padding-top:0}
 </style>
@@ -165,7 +179,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 
 <header class="top"><div class="wrap">
   <a class="mark" href="#top">Alex Wang</a>
-  <nav aria-label="Sections"><a href="#approach">How I work</a><a href="#experience">Experience</a><a href="#msc">At King's</a><a href="#projects">Software</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#approach">How I work</a><a href="#experience">Experience</a><a href="#msc">At King's</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -297,10 +311,51 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 
 <section class="band flush" id="projects" aria-labelledby="h-proj"><div class="wrap two">
   <div>
-    <h2 id="h-proj">Software I've built</h2>
-    <p class="aside">Three of these can be tried on this page. Each one uses the project's own formulas or data.</p>
+    <h2 id="h-proj">Things I've built</h2>
+    <p class="aside">My two favourites come first. You can try all five right here on the page.</p>
   </div>
   <div class="proj">
+    <article>
+      <div>
+        <h3><a href="https://github.com/alexwang-engineering/music-planet">Nebula music player</a></h3>
+        <p class="tech">Desktop app for macOS and Windows, Electron, Three.js and WebGL</p>
+        <p>A music player where the screen moves with the song. A 3D scene swells on each beat and takes its colours, and its mood, from the album cover. Still in development.</p>
+        <a class="open" href="https://github.com/alexwang-engineering/music-planet" aria-label="View Nebula music player code on GitHub">View code on GitHub</a>
+      </div>
+      <div class="demo" id="neb">
+        <h4>Try it: pick a colour and press play</h4>
+        <p class="note">In the app, each colour moves in its own way. This is a simple 2D sketch that uses the app's own colour rules. The real app is 3D and follows the music.</p>
+        <div class="swatches" role="group" aria-label="Colour">
+          <button type="button" data-h="0" aria-pressed="true">Red</button>
+          <button type="button" data-h="0.16" aria-pressed="false">Yellow</button>
+          <button type="button" data-h="0.36" aria-pressed="false">Green</button>
+          <button type="button" data-h="0.6" aria-pressed="false">Blue</button>
+          <button type="button" data-h="0.93" aria-pressed="false">Pink</button>
+        </div>
+        <canvas id="neb-c" width="1040" height="560" role="img" aria-label="A glowing ball that pulses on a steady beat"></canvas>
+        <p class="say" id="neb-say" aria-live="polite"></p>
+        <button class="btn small" type="button" id="neb-play">Play</button>
+      </div>
+      <img class="shot" src="img/nebula.jpg" width="1440" height="450" loading="lazy" alt="Two screens from Nebula: a galaxy of stars on the left and an aurora on the right, each with song lyrics beside it">
+    </article>
+    <article>
+      <div>
+        <h3>Lecture Notes</h3>
+        <p class="tech">Native Mac app, Swift</p>
+        <p>Records a lecture and turns it into notes sorted slide by slide. You press one key when the lecturer changes slide; afterwards the app writes a summary and study notes for each slide. Speech is turned into text on the Mac itself, so the recording never leaves it.</p>
+      </div>
+      <div class="demo" id="lec">
+        <h4>Try it: an 18-second lecture</h4>
+        <p class="note">Press Start. While the lecturer talks, press Next slide whenever you like. At the end, everything said is sorted under the slide that was showing. The sentences are a made-up sample.</p>
+        <div class="row">
+          <button class="btn small main" type="button" id="lec-start">Start</button>
+          <button class="btn small" type="button" id="lec-next" disabled>Next slide</button>
+          <span class="now">Slide <b id="lec-n">1</b> on screen</span>
+        </div>
+        <p class="caption" id="lec-cap" aria-live="polite">The lecturer's words will appear here.</p>
+        <div id="lec-out" aria-live="polite"></div>
+      </div>
+    </article>
     <article>
       <div>
         <h3><a href="https://github.com/alexwang-engineering/project-controls-dashboard">Project Controls Dashboard</a></h3>
@@ -349,11 +404,11 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
         <a class="open" href="https://github.com/alexwang-engineering/calorie-snap" aria-label="View Calorie Snap code on GitHub">View code on GitHub</a>
       </div>
       <div class="demo" id="cal">
-        <h4>Try it: score an estimate</h4>
-        <p class="note">These are the eight real test meals from the evaluation harness. Enter a calorie estimate and it is scored by the harness rule: pass if inside the expected range, with the error measured from the midpoint.</p>
+        <h4>Try it: guess the calories</h4>
+        <p class="note">Pick a meal and guess its calories. The app's AI is tested on these same eight meals, and has to land inside the same range.</p>
         <div class="fields">
-          <div class="wide"><label for="cal-meal">Test meal</label><select id="cal-meal"></select></div>
-          <div><label for="cal-kcal">Your estimate (kcal)</label><input id="cal-kcal" type="number" min="0" step="5" inputmode="numeric"></div>
+          <div class="wide"><label for="cal-meal">Meal</label><select id="cal-meal"></select></div>
+          <div><label for="cal-kcal">Your guess (kcal)</label><input id="cal-kcal" type="number" min="0" step="5" inputmode="numeric"></div>
           <div class="result" id="cal-out" aria-live="polite"></div>
         </div>
       </div>
@@ -370,14 +425,6 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
         <p class="note">Top five tools per category from the app's saved ranking of 2026-07-21, ordered by engagement score.</p>
         <div class="fields"><div class="wide"><label for="tr-cat">Category</label><select id="tr-cat"></select></div></div>
         <ol class="rank" id="tr-list" aria-live="polite"></ol>
-      </div>
-    </article>
-    <article>
-      <div>
-        <h3><a href="https://github.com/alexwang-engineering/music-planet">Music Planet</a></h3>
-        <p class="tech">Desktop app, Electron, Three.js and WebGL</p>
-        <p>A desktop music player with a custom Three.js/WebGL interface. Its local API starts and stops with privacy in mind.</p>
-        <a class="open" href="https://github.com/alexwang-engineering/music-planet" aria-label="View Music Planet code on GitHub">View code on GitHub</a>
       </div>
     </article>
   </div>
@@ -448,9 +495,9 @@ const meal=$("cal-meal"),kcal=$("cal-kcal"),out=$("cal-out");
 CASES.forEach((c,i)=>{const o=document.createElement("option");o.value=i;o.textContent=c[0];meal.append(o)});
 const score=()=>{
   const [,min,max]=CASES[meal.value];
-  if(kcal.value===""){out.textContent="Expected range: "+min+" to "+max+" kcal. Enter an estimate to score it.";out.className="result";return}
+  if(kcal.value===""){out.textContent="Type your guess.";out.className="result";return}
   const v=Number(kcal.value),mid=(min+max)/2,err=Math.round(Math.abs(v-mid)/mid*1000)/10,pass=v>=min&&v<=max;
-  out.textContent=(pass?"Pass. ":"Fail. ")+"Expected "+min+" to "+max+" kcal; "+err+"% off the midpoint.";
+  out.textContent=pass?"Good guess. The expected range is "+min+" to "+max+" kcal.":"Not quite. The expected range is "+min+" to "+max+" kcal; you were "+err+"% away from the middle.";
   out.className="result "+(pass?"pass":"fail");
 };
 meal.addEventListener("change",score);kcal.addEventListener("input",score);score();
@@ -464,6 +511,42 @@ const show=()=>{
     a.href=url;a.textContent=name;s.textContent=sc.toLocaleString("en-GB")+" \u00b7 "+src;li.append(a,s);return li}));
 };
 cat.addEventListener("change",show);show();
+
+const ANC=[[0,1,.15,.4,"passionate"],[.08,.82,.35,.9,"playful"],[.16,.74,.4,1,"bright"],[.25,.55,.5,.55,"fresh"],[.36,.34,.65,.3,"peaceful"],[.5,.3,.7,.3,"clear"],[.6,.2,.75,.2,"calm"],[.7,.3,.75,.3,"deep"],[.78,.45,.72,.45,"dreamy"],[.86,.7,.55,.55,"charming"],[.93,.6,.92,.65,"gentle"],[1,1,.15,.4,"passionate"]];
+const clamp=(v,lo,hi)=>Math.min(hi,Math.max(lo,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const character=h=>{let a=ANC[0],b=ANC[1];for(let i=1;i<ANC.length;i++){if(h<=ANC[i][0]){a=ANC[i-1];b=ANC[i];break}}
+  const t=(h-a[0])/(b[0]-a[0]),e=lerp(a[1],b[1],t),so=lerp(a[2],b[2],t),sp=lerp(a[3],b[3],t);
+  return{spin:.75+.6*e,spike:clamp(.8+.5*e-.15*so,.65,1.25),breathe:.85+.45*so,breatheRate:1.2-.45*so,sparks:.55+1.05*sp,release:.85+.45*so,glow:.42+.22*so}};
+const SAY={"0":"Red is passionate: it turns faster and its spikes are sharper.","0.16":"Yellow is bright: every beat throws more sparks.","0.36":"Green is peaceful: slow turns and a soft edge.","0.6":"Blue is calm: it breathes slower and deeper.","0.93":"Pink is gentle: its glow spreads wider and softer."};
+const cv=$("neb-c"),cx=cv.getContext("2d"),W=cv.width,H=cv.height,BEAT=.6;
+let hue=0,ch=character(0),playing=false,t0=0,last=-1,sparks=[],raf=0;
+const frame=now=>{
+  const t=playing?(now-t0)/1000:0,beat=Math.floor(t/BEAT),since=t-beat*BEAT;
+  if(playing&&beat!==last){last=beat;const n=Math.round(7*ch.sparks);for(let i=0;i<n;i++){const a=Math.random()*6.283,v=150+Math.random()*170;sparks.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v,born:t})}}
+  const swell=playing?26*Math.exp(-since/(.22*ch.release)):0;
+  const R=120*(1+.05*ch.breathe*Math.sin(t*ch.breatheRate*1.6))+swell,col="hsl("+hue*360+" 85% 62%)";
+  cx.fillStyle="#0d0b1a";cx.fillRect(0,0,W,H);
+  cx.save();cx.translate(W/2,H/2);cx.shadowColor=col;cx.shadowBlur=150*ch.glow;
+  cx.beginPath();for(let i=0;i<=120;i++){const a=i/120*6.283,r=R+(8+swell*.5)*ch.spike*Math.sin(a*9+t*ch.spin*2.2)*Math.sin(a*4-t*ch.spin);cx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
+  cx.closePath();const g=cx.createRadialGradient(-30,-30,10,0,0,R+30);g.addColorStop(0,"hsl("+hue*360+" 90% 82%)");g.addColorStop(1,"hsl("+hue*360+" 80% 42%)");cx.fillStyle=g;cx.fill();cx.restore();
+  cx.fillStyle=col;sparks=sparks.filter(p=>t-p.born<.9);sparks.forEach(p=>{const d=t-p.born;cx.globalAlpha=1-d/.9;cx.beginPath();cx.arc(W/2+p.vx*d,H/2+p.vy*d,4,0,6.283);cx.fill()});cx.globalAlpha=1;
+  if(playing)raf=requestAnimationFrame(frame);
+};
+const pick=h=>{hue=Number(h);ch=character(hue);$("neb-say").textContent=SAY[h];document.querySelectorAll("#neb .swatches button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.h===h)));if(!playing)frame(0)};
+document.querySelectorAll("#neb .swatches button").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.h)));
+$("neb-play").addEventListener("click",()=>{playing=!playing;$("neb-play").textContent=playing?"Pause":"Play";cancelAnimationFrame(raf);if(playing){t0=performance.now();last=-1;raf=requestAnimationFrame(frame)}else{sparks=[];frame(0)}});
+pick("0");
+
+const TALK=["Today we look at how a project plan is built.","A plan starts with the scope: what is in, and what is out.","Next, we break the work into packages.","Each package gets an owner and an end date.","Then we look at risk.","A risk is something that might happen and would hurt the plan.","We write each risk down, with a response.","Next week: tracking progress against the plan."];
+let slide=1,said=[],timer=0;
+const lecEnd=()=>{clearInterval(timer);$("lec-next").disabled=true;$("lec-start").disabled=false;$("lec-start").textContent="Run it again";$("lec-cap").textContent="Lecture over. Here are your notes, sorted by slide:";
+  const out=$("lec-out");out.replaceChildren();
+  for(let n=1;n<=slide;n++){const h=document.createElement("h5");h.textContent="Slide "+n;const ul=document.createElement("ul");const mine=said.filter(x=>x[0]===n);
+    (mine.length?mine:[[n,"Nothing was said on this slide."]]).forEach(x=>{const li=document.createElement("li");li.textContent=x[1];ul.append(li)});out.append(h,ul)}};
+$("lec-start").addEventListener("click",()=>{slide=1;said=[];let i=0;$("lec-n").textContent=1;$("lec-out").replaceChildren();$("lec-start").disabled=true;$("lec-next").disabled=false;$("lec-next").focus();
+  const say=()=>{if(i>=TALK.length){lecEnd();return}said.push([slide,TALK[i]]);$("lec-cap").textContent="“"+TALK[i]+"”";i++};
+  say();timer=setInterval(say,2250)});
+$("lec-next").addEventListener("click",()=>{slide++;$("lec-n").textContent=slide});
 }
 </script>
 </body>
