@@ -102,6 +102,15 @@ h2{font-size:clamp(28px,3.4vw,36px);line-height:1.1;font-weight:700;font-variati
 @media(max-width:480px){.contact dl{grid-template-columns:minmax(0,1fr);gap:2px}.contact dd{margin-bottom:14px}}
 footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.fit-row{padding:20px 0 22px;border-top:1px solid var(--line)}
+.fit-row h3{margin:0;font-size:20px;line-height:1.25;font-weight:650;font-variation-settings:"wdth" 108}
+.fit-row p{margin:8px 0 0}
+.fit-row .src{font-size:14px;color:var(--soft);font-variation-settings:"wdth" 85}
+.pts{margin:12px 0 0;padding-left:20px;max-width:42em}
+.pts li{margin:6px 0}
+.aside{color:var(--soft);margin:14px 0 0;max-width:22em}
+@media(max-width:900px){.fit{grid-template-columns:minmax(0,1fr)}}
 .figure-reset{margin:0}
 .band.flush{padding-top:0}
 </style>
@@ -110,7 +119,7 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 
 <header class="top"><div class="wrap">
   <a class="mark" href="#top">Alex Wang</a>
-  <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#approach">How I work</a><a href="#experience">Experience</a><a href="#msc">At King's</a><a href="#projects">Software</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -118,8 +127,8 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 <div class="frame">
   <div class="intro">
     <h1 id="name">Alex<br>Wang</h1>
-    <p class="role">Engineering with Management MSc student at King's College London. Mechatronics graduate with two placements on HS2.</p>
-    <p>I've worked in project controls and infrastructure delivery on site, and I build software tools for scheduling, cost and risk reporting. I'm looking for a 2027 graduate role in project management, project controls or infrastructure.</p>
+    <p class="role">MSc Engineering with Management student at King's College London, working towards a graduate role in project management.</p>
+    <p>On HS2 I measured quantities from drawings, helped prepare RAMS and checked work before concrete pours. At King's I am the project manager of a group proposal, and I build my own project controls software. I'm looking for a 2027 graduate role in project management or project controls.</p>
     <div class="links">
       <a class="btn main" href="https://www.linkedin.com/in/AlexWang2005">View LinkedIn profile</a>
       <a class="btn" href="https://github.com/alexwang-engineering">View GitHub</a>
@@ -150,30 +159,103 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 </div>
 </section>
 
-<section class="band" id="experience" aria-labelledby="h-exp"><div class="wrap two">
-  <h2 id="h-exp">Experience</h2>
+<section class="band" id="approach" aria-labelledby="h-fit"><div class="wrap two">
+  <h2 id="h-fit">How I work on a project</h2>
+  <div class="fit">
+    <div class="fit-row">
+      <h3>Plan the work</h3>
+      <p>Proposed a 24-month plan for ReLoop UK, put it to a team vote, and organised the proposal into seven work packages. Each milestone has a "done when" test, and a checkpoint decides whether the project goes ahead, adjusts or stops.</p>
+      <p class="src">ReLoop UK, KCL Project Management</p>
+    </div>
+    <div class="fit-row">
+      <h3>Track progress</h3>
+      <p>Tracked site progress in five multidisciplinary coordination meetings on HS2 and helped resolve technical and commercial queries from drawings and site records.</p>
+      <p class="src">J Carney Construction, HS2</p>
+    </div>
+    <div class="fit-row">
+      <h3>Measure and control cost</h3>
+      <p>Measured and reviewed reinforcement and embedded-service layouts from about 40 engineering drawings for about 15 supporting piers. Built earned value tracking into my own project controls app.</p>
+      <p class="src">J Carney Construction, HS2; Project Controls Dashboard</p>
+    </div>
+    <div class="fit-row">
+      <h3>Manage risk and safety</h3>
+      <p>Helped prepare and review more than 10 RAMS for reinforcement works and monitored QA points before concreting. When our professor asked "what if we don't get a room?", I logged it as a risk with a paid-storage fallback.</p>
+      <p class="src">Byrne Bros / BBV JV, HS2; ReLoop UK</p>
+    </div>
+    <div class="fit-row">
+      <h3>Lead and coordinate a team</h3>
+      <p>Bid manager and project manager for a five-role team, owning the project management work package. At Lancaster I was operations manager in a 12-person team, ran a subgroup of four and organised weekly cross-team meetings.</p>
+      <p class="src">ReLoop UK; Lancaster ENG205 Business Development Project</p>
+    </div>
+    <div class="fit-row">
+      <h3>Set requirements and measures</h3>
+      <p>Wrote 16 functional and 11 non-functional requirements, with KPIs, for the storage and order subsystem of a six-part fulfilment system. The report scored 81/100.</p>
+      <p class="src">KCL Systems Engineering Principles, Coursework 1</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band flush" id="experience" aria-labelledby="h-exp"><div class="wrap two">
+  <h2 id="h-exp">Site experience</h2>
   <div class="rows">
     <article>
       <h3>Project Engineer, Bromford Intermediate Shaft</h3>
-      <p class="at">Byrne Bros / BBV JV, HS2 placement</p>
-      <p>Site placement on the Bromford Intermediate Shaft for HS2.</p>
+      <p class="at">Byrne Bros / BBV JV, HS2 placement, Birmingham</p>
+      <ul class="pts">
+        <li>Helped prepare and review more than 10 RAMS for reinforcement works on slabs, in-situ walls and columns, and monitored more than 5 QA points before concreting.</li>
+        <li>Attended daily briefings for about 30 operatives, covering hazard identification, lifting plans, COSHH controls and BBV environmental measures.</li>
+        <li>Worked with site supervisors and BBV engineers to keep site documentation clear and up to date.</li>
+      </ul>
     </article>
     <article>
       <h3>Junior Quantity Surveyor</h3>
-      <p class="at">J Carney Construction, HS2 placement</p>
-      <p>Commercial placement on HS2 work, including exposure to NEC3 and NEC4 contracts.</p>
+      <p class="at">J Carney Construction, HS2 placement, Birmingham</p>
+      <ul class="pts">
+        <li>Used CAD and Bluebeam to measure, mark up and review reinforcement and embedded-service layouts from about 40 drawings for about 15 supporting piers.</li>
+        <li>Joined about 8 pre-pour inspections with electrical engineers: checked drawings against site work, tested earthing continuity and logged results on BBV check sheets against HS2 specifications and NEC3/NEC4.</li>
+        <li>Tracked site progress in 5 coordination meetings and helped resolve technical and commercial queries.</li>
+      </ul>
     </article>
-    <ul class="facts"><li>CSCS Green Labourer Card</li><li>NEC3 and NEC4 exposure</li></ul>
+    <ul class="facts"><li>CSCS Green Labourer Card</li><li>NEC3 and NEC4 exposure</li><li>Full UK driving licence</li></ul>
+  </div>
+</div></section>
+
+<section class="band flush" id="msc" aria-labelledby="h-msc"><div class="wrap two">
+  <div>
+    <h2 id="h-msc">At King's</h2>
+    <p class="aside">I chose Engineering with Management after seeing costs and quantities change on a live HS2 project. The course adds the management side to my engineering degree.</p>
+  </div>
+  <div class="rows">
+    <article>
+      <h3>ReLoop UK: project manager of a group proposal</h3>
+      <p class="at">Project Management module, Team 09, write-up due December 2026</p>
+      <p>A coursework proposal for a London-wide clothes reuse service that collects, grades and resells clothes, with an art school as the planned upcycling partner. I took over as bid manager and project manager in November. After the professor said the first idea was too common, we narrowed the scope to clothes only and redesigned the plan around definite answers rather than open contingencies.</p>
+    </article>
+    <article>
+      <h3>Storage and order subsystem of a fulfilment system</h3>
+      <p class="at">Systems Engineering Principles, Coursework 1 and 2</p>
+      <p>I own subsystem S3 (receive, store, allocate, pick, pack, hand over) in a six-subsystem online grocery system. Coursework 1 set its requirements and KPIs and scored 81/100. Coursework 2 compares single-order, batch and zone picking in a simulation.</p>
+    </article>
+    <article>
+      <h3>Individual project: maintenance and repair of KCL estates</h3>
+      <p class="at">60-credit dissertation, supervised by Dr Anna Pagani</p>
+      <p>A systems-thinking study of the issues behind maintenance and repair of King's College London's buildings, and who is responsible for them.</p>
+    </article>
+    <article>
+      <h3>Other modules</h3>
+      <p class="at">Operations Management; Machine Learning for Engineers</p>
+      <p>Linear and integer programming with the simplex method and branch and bound, solved in LPSolve. Two machine learning notebooks: a feed pump dataset, and a spam classifier using logistic regression and a neural network.</p>
+    </article>
   </div>
 </div></section>
 
 <section class="band flush" id="projects" aria-labelledby="h-proj"><div class="wrap two">
-  <h2 id="h-proj">Projects</h2>
+  <h2 id="h-proj">Software I've built</h2>
   <div class="proj">
     <article>
       <h3><a href="https://github.com/alexwang-engineering/project-controls-dashboard">Project Controls Dashboard</a></h3>
       <p class="tech">Desktop app, TypeScript</p>
-      <p>A local-first desktop app for schedule, cost, risk, change and weekly management reporting. It includes earned value, milestone and risk tracking.</p>
+      <p>A local-first desktop app for schedule, cost, risk, change and weekly management reporting, with earned value, milestone and risk tracking. I built it after seeing the controls work on HS2.</p>
       <a class="open" href="https://github.com/alexwang-engineering/project-controls-dashboard" aria-label="View Project Controls Dashboard code on GitHub">View code on GitHub</a>
     </article>
     <article>
@@ -198,17 +280,17 @@ footer{padding:20px max(5vw,16px);font-size:14px;color:var(--soft)}
 </div></section>
 
 <section class="band flush" id="education" aria-labelledby="h-edu"><div class="wrap two">
-  <h2 id="h-edu">Education</h2>
+  <h2 id="h-edu">Lancaster</h2>
   <div class="rows">
     <article>
-      <h3>MSc Engineering with Management</h3>
-      <p class="at">King's College London, 2026 to 2027</p>
-      <p>Modules include Project Management, Systems Engineering Principles, Operations Management and Machine Learning for Engineers.</p>
-    </article>
-    <article>
       <h3>BEng (Hons) Mechatronics Engineering, Upper Second Class</h3>
-      <p class="at">Lancaster University, graduated 2026</p>
-      <p>Final year project: a MATLAB/Simulink model of regenerative braking in an electric vehicle. Earlier coursework included an STM32 robot with PID control.</p>
+      <p class="at">Lancaster University, 2023 to 2026</p>
+      <ul class="pts">
+        <li>Autonomous vehicle project, team lead: led a team of 6 to build a vehicle that drives 4 m to a target and back within 20 seconds; the team finished third.</li>
+        <li>ENG205 Business Development Project, operations manager: ran a subgroup of 4 in a 12-person team and organised weekly cross-team meetings to keep deadlines.</li>
+        <li>ENG204 Robotics Project: 12-week build of an autonomous robot with an STM32 controller and PID line following.</li>
+        <li>Final year project: a MATLAB/Simulink model of regenerative braking in an electric vehicle.</li>
+      </ul>
     </article>
   </div>
 </div></section>
