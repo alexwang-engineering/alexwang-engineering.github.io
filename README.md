@@ -1,10 +1,99 @@
 # alexwang-engineering.github.io
 
-Personal website of Alex Wang: MSc Engineering with Management student at King's College London and Mechatronics Engineering graduate (Lancaster University) with two HS2 placements.
+[![Check and deploy site](https://github.com/alexwang-engineering/alexwang-engineering.github.io/actions/workflows/pages.yml/badge.svg)](https://github.com/alexwang-engineering/alexwang-engineering.github.io/actions)
 
-Live site: https://alexwang-engineering.github.io
+Personal website of Alex Wang: MSc Engineering with Management student at
+King's College London and Mechatronics Engineering graduate (Lancaster
+University) with two HS2 placements.
+
+**Live site: https://alexwang-engineering.github.io**
+
+Every visitor sees the site for the first time, so each part says plainly what
+it is, and everything shown is real: real roles, real coursework, and real
+screenshots of software I have built.
+
+![The first screen: "Alex Wang", MSc Engineering with Management student at King's College London working towards a graduate role in project management, with LinkedIn, email, GitHub and Outside study buttons](docs/readme/first-screen.jpg)
+
+*All pictures on this page are screenshots of the live site at 1440 × 900.*
+
+## The main page
+
+### Who I am and where I am going
+
+Under the introduction, a short fact list (based in, studying, site
+experience, status) and a timeline of my programme so far: the degree at
+Lancaster, the two HS2 placements, the MSc at King's and the graduate role I am
+working towards.
+
+![The introduction with the fact list, and "My programme so far": a timeline from the Lancaster BEng through two HS2 placements to the King's MSc and a 2027 graduate role](docs/readme/hero-and-programme.jpg)
+
+### How I work on a project
+
+Six things a project needs, each matched with something I have actually done
+and where: planning the work, tracking progress, measuring and controlling cost,
+managing risk and safety, leading a team, and setting requirements.
+
+![How I work on a project: plan the work, track progress, measure and control cost, manage risk and safety, lead and coordinate a team, set requirements and measures, each with the evidence and where it came from](docs/readme/how-i-work.jpg)
+
+### Site experience and King's
+
+The two HS2 roles with what I did on each, then the MSc: the group project I
+manage, my systems-engineering coursework, my individual project on King's
+estates maintenance, and the other modules.
+
+![Site experience: Junior Engineer at Bromford Intermediate Shaft and Junior Quantity Surveyor, with what each involved](docs/readme/site-experience.jpg)
+
+![At King's: why I chose Engineering with Management, the ReLoop UK group proposal, the storage and order subsystem coursework, the individual project and other modules](docs/readme/at-kings.jpg)
+
+### Things I've built
+
+Each project has a short explanation, a real screenshot (or a player you can
+use in the page) and links to try it and to read the code.
+
+![Nebula music player: a pink wireframe planet that moves with the song, the sample track list and lyrics, with buttons to open the real player and view the code](docs/readme/project-nebula.jpg)
+
+![Lecture Notes: a Mac app that records a lecture and turns it into notes sorted slide by slide](docs/readme/project-lecture-notes.jpg)
+
+![Project Controls Dashboard: the weekly position page with an Amber delivery-confidence rating and the evidence panel](docs/readme/project-controls-dashboard.jpg)
+
+![Calorie Snap: three phone screens, Today, a food sheet with the front-of-pack label, and the Week view](docs/readme/project-calorie-snap.jpg)
+
+![ToolRadar: the radar of developer tools by category and the ranked list](docs/readme/project-toolradar.jpg)
+
+The page ends with my Lancaster degree and how to contact me.
+
+## Outside study
+
+A second page, [`creative.html`](https://alexwang-engineering.github.io/creative.html),
+holds things I make for fun, outside my degree.
+
+![Outside study: "Things I make for fun. None of this is coursework."](docs/readme/creative-first-screen.jpg)
+
+![Tonight: a Mac video player for the evening, with screenshots of its start screen and its playing screen](docs/readme/creative-tonight.jpg)
+
+![The Sacred Tree: a 3D shrine scene in the browser, a large tree on a hilltop with a red gate](docs/readme/creative-sacred-tree.jpg)
+
+![YT Sofa Remote: two phone screenshots of a remote control for YouTube playing on the Mac](docs/readme/creative-sofa-remote.jpg)
+
+![Tiger I game asset: a 3D tank model in a viewer built with Three.js](docs/readme/creative-tiger.jpg)
+
+The Sacred Tree and the Tiger I viewer are real 3D pages in this repository
+(`shenmu/` and `tiger/`) that open from their buttons.
+
+## On a phone
+
+<img src="docs/readme/phone.jpg" width="300" alt="The first screen on a phone: the name, the introduction and the buttons in one column">
+
+On a phone the layout becomes one column.
 
 ## How it works
 
-- One static page, `index.html`, with no build step.
-- On every push to `main`, GitHub Actions validates the HTML and then deploys the site to GitHub Pages.
+- Two static pages, `index.html` and `creative.html`, with no build step.
+- The Geist font is served from this repository (`fonts/`), so the pages load no
+  third-party fonts.
+- The 3D pages bundle their own copy of three.js (`shenmu/vendor/`,
+  `tiger/vendor/`) instead of loading it from a CDN.
+- Screenshots of projects are in `img/`; album covers in the YT Sofa Remote
+  pictures are blurred because they belong to the artists.
+- On every push to `main`, GitHub Actions validates the HTML and then deploys
+  the site to GitHub Pages.
