@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiger I Asset Viewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a workshop inspection bench. The model fills the left; a narrow spec-sheet column on the right holds the controls and the size check. */
+:root {
+  --bg: #e6e8e3;
+  --panel: #f4f5f1;
+  --ink: #1c211c;
+  --muted: #586156;
+  --line: #c6ccc1;
+  --accent: #9c2a22;
+  --stage: #cdd2ca;
+  --grid: #b6bcb2;
+  --grid-strong: #969e92;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141714;
+    --panel: #1c201c;
+    --ink: #e5e8e1;
+    --muted: #9ba498;
+    --line: #333a33;
+    --accent: #e4695d;
+    --stage: #252a25;
+    --grid: #333a33;
+    --grid-strong: #4b544a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141714;
+  --panel: #1c201c;
+  --ink: #e5e8e1;
+  --muted: #9ba498;
+  --line: #333a33;
+  --accent: #e4695d;
+  --stage: #252a25;
+  --grid: #333a33;
+  --grid-strong: #4b544a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.45 var(--font-body);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+h1 {
+  font: 700 1.35rem/1.1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0;
+  text-wrap: balance;
+}
+header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+#stage { position: relative; min-width: 0; min-height: 0; background: var(--stage); }
+#view { display: block; width: 100%; height: 100%; touch-action: none; }
+#status {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  padding: 0.5rem 0.9rem; border-radius: 4px; font-variant-numeric: tabular-nums;
+}
+#hint {
+  position: absolute; left: 1rem; bottom: 0.75rem; right: 1rem;
+  color: var(--muted); font-size: 0.82rem; pointer-events: none;
+}
+aside {
+  min-width: 0; min-height: 0; overflow-y: auto;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+  padding: 1rem;
+  display: flex; flex-direction: column; gap: 1.15rem;
+}
+section { display: flex; flex-direction: column; gap: 0.5rem; }
+h2 {
+  font: 600 0.82rem/1.2 var(--font-display);
+  letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--muted); margin: 0;
+}
+.lods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+button {
+  font: 500 0.9rem/1.2 var(--font-body);
+  color: var(--ink); background: transparent;
+  border: 1px solid var(--line); border-radius: 4px;
+  padding: 0.45rem 0.5rem; cursor: pointer;
+}
+button:hover { border-color: var(--muted); }
+button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+.lods button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+.lods b { font: 700 1rem/1 var(--font-display); letter-spacing: 0.03em; }
+.lods span { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+:is(button, input, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.readout { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; margin: 0; }
+.readout strong { color: var(--ink); font-weight: 600; }
+code { font: 0.82rem var(--font-mono); }
+label.check { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+input[type="checkbox"] { width: 1rem; height: 1rem; accent-color: var(--accent); margin: 0; }
+.range { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 0.5rem; align-items: baseline; }
+.range output { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.88rem; }
+.range input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 0; }
+.range small { grid-column: 1 / -1; color: var(--muted); font-size: 0.8rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.88rem; }
+th, td { text-align: right; padding: 0.3rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+th:first-child, td:first-child { text-align: left; }
+thead th { color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+tbody td:last-child { font-weight: 600; }
+.note { color: var(--muted); font-size: 0.8rem; margin: 0; }
+a { color: var(--accent); }
+@media (max-width: 820px) {
+  html, body { height: auto; }
+  body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  #stage { height: 68vw; min-height: 280px; max-height: 70vh; }
+  aside { border-left: 0; border-top: 1px solid var(--line); overflow-y: visible; }
+}
+.back{font-size:14px;color:var(--muted);margin-right:18px;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../creative.html">Back to Alex Wang's page</a>
+  <h1>Tiger I game asset</h1>
+  <p>Early production tank in the two-tone Tunisia scheme. Three LODs, one 2K body texture set, one tiling track set.</p>
+</header>
+
+<div id="stage">
+  <canvas id="view" aria-label="3D view of the Tiger I model"></canvas>
+  <div id="status" role="status">Loading Tiger_I.glb…</div>
+  <div id="hint">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Ground squares are 1 m.</div>
+</div>
+
+<aside>
+  <section aria-labelledby="h-lod">
+    <h2 id="h-lod">Level of detail</h2>
+    <div class="lods">
+      <button type="button" data-lod="0" aria-pressed="true"><b>LOD0</b><span>15,878 tris</span></button>
+      <button type="button" data-lod="1" aria-pressed="false"><b>LOD1</b><span>5,812 tris</span></button>
+      <button type="button" data-lod="2" aria-pressed="false"><b>LOD2</b><span>1,388 tris</span></button>
+    </div>
+    <p class="readout">Counted in the loaded file: <strong id="s-tris">–</strong> triangles, <span id="s-nodes">–</span>. File <code id="s-file">Tiger_I.glb</code></p>
+  </section>
+
+  <section aria-labelledby="h-inspect">
+    <h2 id="h-inspect">Inspect</h2>
+    <label class="check" for="wire"><input type="checkbox" id="wire"> Wireframe</label>
+    <label class="check" for="collision"><input type="checkbox" id="collision"> Collision proxies</label>
+    <p class="note" id="collision-note"></p>
+  </section>
+
+  <section aria-labelledby="h-pose">
+    <h2 id="h-pose">Pivots</h2>
+    <div class="range">
+      <label for="yaw">Turret traverse</label><output id="yaw-out" for="yaw">0°</output>
+      <input type="range" id="yaw" min="-180" max="180" step="1" value="0">
+    </div>
+    <div class="range">
+      <label for="elev">Gun elevation</label><output id="elev-out" for="elev">0°</output>
+      <input type="range" id="elev" min="-8" max="15" step="0.5" value="0">
+      <small>Limited to the published range of the 8.8 cm KwK 36, −8° to +15°.</small>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-drive">
+    <h2 id="h-drive">Running gear</h2>
+    <div class="range">
+      <label for="speed">Speed</label><output id="speed-out" for="speed">0 km/h</output>
+      <input type="range" id="speed" min="-15" max="40" step="1" value="0">
+      <small>Wheels turn on their axle pivots and the track texture scrolls by one tile per 1.04 m (8 links of 130 mm).</small>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-size">
+    <h2 id="h-size">Size check, metres</h2>
+    <table>
+      <thead><tr><th scope="col">Dimension</th><th scope="col">Published</th><th scope="col">This file</th></tr></thead>
+      <tbody>
+        <tr><td>Hull length</td><td>6.316</td><td id="m-hull">–</td></tr>
+        <tr><td>Length, gun forward</td><td>8.450</td><td id="m-gun">–</td></tr>
+        <tr><td>Width over tracks</td><td>3.547</td><td id="m-tracks">–</td></tr>
+        <tr><td>Width over mudguards</td><td>3.700</td><td id="m-width">–</td></tr>
+        <tr><td>Height</td><td>3.000</td><td id="m-height">–</td></tr>
+      </tbody>
+    </table>
+    <p class="note">The right column is measured by this page from the file it loaded. Published figures:
+      <a href="https://en.wikipedia.org/wiki/Tiger_I">Wikipedia, Tiger I</a> (lengths, height),
+      <a href="https://tankmuseum.org/two-widths-track/">The Tank Museum</a> (width over tracks),
+      <a href="https://en.wikipedia.org/wiki/Tiger_131">Wikipedia, Tiger 131</a> (overall width).</p>
+  </section>
+
+  <button type="button" id="reset">Reset view and pose</button>
+</aside>
+
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/"
+} }
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
