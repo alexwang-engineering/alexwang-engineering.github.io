@@ -12,7 +12,7 @@ Every visitor sees the site for the first time, so each part says plainly what
 it is, and everything shown is real: real roles, real coursework, and real
 screenshots of software I have built.
 
-![The first screen: "Alex Wang", MSc Engineering with Management student at King's College London working towards a graduate role in project management, with LinkedIn, email, GitHub and Outside study buttons](docs/readme/first-screen.jpg)
+![The first screen: "Alex Wang", with "Jinglong (Alex) Wang" and a Download CV (PDF) link under the name, then MSc Engineering with Management student at King's College London working towards a graduate role in project management, with LinkedIn, email, GitHub and Outside study buttons](docs/readme/first-screen.jpg)
 
 *All pictures on this page are screenshots of the live site at 1440 × 900.*
 
@@ -20,7 +20,8 @@ screenshots of software I have built.
 
 ### Who I am and where I am going
 
-Under the introduction, a short fact list (based in, studying, site
+Under the name, my full name and a link to download my CV as a PDF
+([`cv/Alex_Wang_CV.pdf`](cv/Alex_Wang_CV.pdf)). Under the introduction, a short fact list (based in, studying, site
 experience, status) and a timeline of my programme so far: the degree at
 Lancaster, the two HS2 placements, the MSc at King's and the graduate role I am
 working towards.
@@ -38,29 +39,29 @@ managing risk and safety, leading a team, and setting requirements.
 ### Site experience and King's
 
 The two HS2 roles with what I did on each, then the MSc: the group project I
-manage, my systems-engineering coursework, my individual project on King's
-estates maintenance, and the other modules.
+manage, my systems-engineering coursework, and my individual project on King's
+estates maintenance.
 
 ![Site experience: Junior Engineer at Bromford Intermediate Shaft and Junior Quantity Surveyor, with what each involved](docs/readme/site-experience.jpg)
 
-![At King's: why I chose Engineering with Management, the ReLoop UK group proposal, the storage and order subsystem coursework, the individual project and other modules](docs/readme/at-kings.jpg)
+![At King's: why I chose Engineering with Management, the ReLoop UK group proposal, the storage and order subsystem coursework and the individual project](docs/readme/at-kings.jpg)
 
 ### Things I've built
 
-Each project has a short explanation, a real screenshot (or a player you can
-use in the page) and links to try it and to read the code.
-
-![Nebula music player: a pink wireframe planet that moves with the song, the sample track list and lyrics, with buttons to open the real player and view the code](docs/readme/project-nebula.jpg)
-
-![Lecture Notes: a Mac app that records a lecture and turns it into notes sorted slide by slide](docs/readme/project-lecture-notes.jpg)
+Each project has a short explanation, a real screenshot and links to try it
+and to read the code. The Project Controls Dashboard comes first because it
+grew out of my HS2 placements.
 
 ![Project Controls Dashboard: the weekly position page with an Amber delivery-confidence rating and the evidence panel](docs/readme/project-controls-dashboard.jpg)
+
+![Lecture Notes: a Mac app that records a lecture and turns it into notes sorted slide by slide](docs/readme/project-lecture-notes.jpg)
 
 ![Calorie Snap: three phone screens, Today, a food sheet with the front-of-pack label, and the Week view](docs/readme/project-calorie-snap.jpg)
 
 ![ToolRadar: the radar of developer tools by category and the ranked list](docs/readme/project-toolradar.jpg)
 
-The page ends with my Lancaster degree and how to contact me.
+Below the projects, a line points to the Nebula music player on the Outside
+study page. The page ends with my Lancaster degree and how to contact me.
 
 ## Outside study
 
@@ -68,6 +69,8 @@ A second page, [`creative.html`](https://alexwang-engineering.github.io/creative
 holds things I make for fun, outside my degree.
 
 ![Outside study: "Things I make for fun. None of this is coursework."](docs/readme/creative-first-screen.jpg)
+
+![Nebula music player: a galaxy of light that moves with the song, the sample track list and lyrics, with buttons to switch looks, open the real player and view the code](docs/readme/creative-nebula.jpg)
 
 ![Tonight: a Mac video player for the evening, with screenshots of its start screen and its playing screen](docs/readme/creative-tonight.jpg)
 
