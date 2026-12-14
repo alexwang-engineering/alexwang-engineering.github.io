@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>神木 · 四季与晨昏</title>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="claude:search" content="An interactive 3D hand-painted anime-style scene of a Japanese shrine's sacred tree on a hilltop above a sea of clouds. A giant camphor tree wrapped in a straw shimenawa rope with paper shide, three vermilion torii up stone steps, stone lanterns, guardian lion-dogs, a small shrine with a bell, ema plaques, an omikuji rack, offered sake barrels, a koi pond with irises and lotus, ivy on the trunk, drifting mist, birds, dragonflies, butterflies, shooting stars, bamboo and cedar forest. Sliders change the four seasons and the time of day from dawn to night, with a painterly filter, generative ambient sound and small animals.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
@@ -19,8 +21,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0c1222;color:var(--pa
 button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
 <style>
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #c:active{cursor:grabbing}
@@ -33,10 +33,6 @@ button{font:inherit;color:inherit}
 .hint.show{opacity:1}
 @media(max-width:600px){.title h1{font-size:40px}.title p{font-size:13px}.hint{display:none}}
 </style>
-<canvas id="c" aria-label="可环绕旋转的神木三维场景"></canvas>
-<div class="title" id="title"><h1>神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
-<p class="hint" id="hint">拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。</p>
-
 <style>
 .dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,24px);width:min(720px,calc(100% - 20px));padding:10px 14px 6px;border-radius:14px;background:var(--sumi);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid var(--line);box-shadow:0 18px 50px rgba(0,0,0,.28);opacity:0;transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none}
 .dock.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
@@ -66,31 +62,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){.row2{grid-template-columns:1fr}.nowbox{width:100%}#now{font-size:18px}.pill{font-size:12.5px;padding:0 10px}.times{justify-content:space-between}.times button{flex:1}}
 </style>
-<section class="dock" id="dock" aria-label="季节与时间">
-  <div class="row1">
-    <div class="nowbox"><div id="now" aria-live="polite">春天的清晨</div><div id="line">花瓣落在注连绳上，铃还没有响。</div></div>
-    <button class="pill" id="look" aria-label="镜头靠近这一季的小动物">看看兔子</button>
-    <button class="pill" id="auto" aria-pressed="false">四季流转</button>
-    <button class="pill" id="snd" aria-pressed="false">声音</button>
-    <button class="pill" id="fx" aria-pressed="true">画意滤镜</button>
-  </div>
-  <div class="row2">
-    <div>
-      <p class="cap">季节</p>
-      <div class="track">
-        <input type="range" id="sl" min="0" max="3" step="0.001" value="0" aria-label="季节：春、夏、秋、冬">
-        <div class="ticks" id="ticks"></div>
-      </div>
-    </div>
-    <div>
-      <p class="cap">时辰</p>
-      <div class="times" id="times" role="group" aria-label="时辰">
-        <button data-t="0" title="清晨" aria-label="清晨">朝</button><button data-t="1" title="正午" aria-label="正午">昼</button><button data-t="2" title="黄昏" aria-label="黄昏">夕</button><button data-t="3" title="夜晚" aria-label="夜晚">夜</button>
-      </div>
-    </div>
-  </div>
-</section>
-
 <style>
 #intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(18,26,46,.55),rgba(6,9,18,.92));transition:opacity 1.8s ease;z-index:5}
 #intro.gone{opacity:0;pointer-events:none}
@@ -105,14 +76,45 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 #msg{font-size:13px;color:rgba(243,237,226,.6);margin-top:14px}
 @media(max-width:600px){.veil{flex-direction:column;gap:18px;text-align:center}.veil h2{writing-mode:horizontal-tb}.veil .go{align-items:center}}
 </style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="可环绕旋转的神木三维场景"></canvas>
+<div class="title" id="title"><h1>神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
+<p class="hint" id="hint">拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。</p>
+
+<section class="dock" id="dock" aria-label="季节与时间">
+  <div class="row1">
+    <div class="nowbox"><div id="now" aria-live="polite">春天的清晨</div><div id="line">花瓣落在注连绳上，铃还没有响。</div></div>
+    <button type="button" class="pill" id="look" aria-label="镜头靠近这一季的小动物">看看兔子</button>
+    <button type="button" class="pill" id="auto" aria-pressed="false">四季流转</button>
+    <button type="button" class="pill" id="snd" aria-pressed="false">声音</button>
+    <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
+  </div>
+  <div class="row2">
+    <div>
+      <p class="cap">季节</p>
+      <div class="track">
+        <input type="range" id="sl" min="0" max="3" step="0.001" value="0" aria-label="季节：春、夏、秋、冬">
+        <div class="ticks" id="ticks"></div>
+      </div>
+    </div>
+    <div>
+      <p class="cap">时辰</p>
+      <div class="times" id="times" role="group" aria-label="时辰">
+        <button type="button" data-t="0" title="清晨" aria-label="清晨">朝</button><button type="button" data-t="1" title="正午" aria-label="正午">昼</button><button type="button" data-t="2" title="黄昏" aria-label="黄昏">夕</button><button type="button" data-t="3" title="夜晚" aria-label="夜晚">夜</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div id="intro" role="dialog" aria-label="开场">
   <div class="veil">
     <h2>神木</h2>
     <div class="txt">
       <p>云海之上的山顶小社，一棵被注连绳守护的千年古樟。沿着石阶穿过三座鸟居，去看它的四季与晨昏。</p>
       <div class="go">
-        <button class="btn main" id="goSound" disabled>带声音进入</button>
-        <button class="btn" id="goQuiet" disabled>安静进入</button>
+        <button type="button" class="btn main" id="goSound" disabled>带声音进入</button>
+        <button type="button" class="btn" id="goQuiet" disabled>安静进入</button>
       </div>
       <div id="msg">正在种下神木…</div>
     </div>
@@ -847,7 +849,7 @@ function apply(){const ds=Math.abs(sCur-lastS)>.0005,dtm=Math.abs(tCur-lastT)>.0
 
 /* ================= UI ================= */
 const ticks=$('ticks'),times=$('times'),sl=$('sl'),look=$('look');let focus=false,fly=null,dragging=false;
-ticks.innerHTML=['春','夏','秋','冬'].map((s,i)=>`<button data-v="${i}" style="left:calc(${i/3} * (100% - 22px) + 11px)" aria-label="${['春天','夏天','秋天','冬天'][i]}">${s}</button>`).join('');
+ticks.innerHTML=['春','夏','秋','冬'].map((s,i)=>`<button type="button" data-v="${i}" style="left:calc(${i/3} * (100% - 22px) + 11px)" aria-label="${['春天','夏天','秋天','冬天'][i]}">${s}</button>`).join('');
 const toward=(cur,k)=>{let d=((k-cur)%4+4)%4;if(d>2)d-=4;return cur+d};
 const stopAuto=()=>{auto=false;$('auto').setAttribute('aria-pressed','false')};
 sl.addEventListener('input',()=>{stopAuto();sCur=wrap4(sCur);if(sCur>3)sCur=sCur>3.5?0:3;sTar=+sl.value});
