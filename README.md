@@ -56,12 +56,15 @@ grew out of my HS2 placements.
 
 ![Lecture Notes: a Mac app that records a lecture and turns it into notes sorted slide by slide](docs/readme/project-lecture-notes.jpg)
 
+![NotchScript: a teleprompter that opens out of the MacBook notch, shown in four stages from the bare notch to three lines of the script](docs/readme/project-notchscript.jpg)
+
 ![Calorie Snap: three phone screens, Today, a food sheet with the front-of-pack label, and the Week view](docs/readme/project-calorie-snap.jpg)
 
 ![ToolRadar: the radar of developer tools by category and the ranked list](docs/readme/project-toolradar.jpg)
 
 Below the projects, a line points to the Nebula music player on the Outside
 study page. The page ends with my Lancaster degree and how to contact me.
+A mistyped link shows a 404 page in the same style with links back in.
 
 ## Outside study
 
@@ -92,11 +95,14 @@ On a phone the layout becomes one column.
 ## How it works
 
 - Two static pages, `index.html` and `creative.html`, with no build step.
-- The Geist font is served from this repository (`fonts/`), so the pages load no
-  third-party fonts.
+- The Geist font is served from this repository (`fonts/`), so the two main
+  pages load no third-party fonts. The two 3D pages use Google Fonts for their
+  titles.
 - The 3D pages bundle their own copy of three.js (`shenmu/vendor/`,
   `tiger/vendor/`) instead of loading it from a CDN.
 - Screenshots of projects are in `img/`; album covers in the YT Sofa Remote
   pictures are blurred because they belong to the artists.
+- Each content page has share-card tags (title, description and a screenshot), and
+  `sitemap.xml` lists the site's pages and the apps served under this address.
 - On every push to `main`, GitHub Actions validates the HTML and then deploys
   the site to GitHub Pages.
