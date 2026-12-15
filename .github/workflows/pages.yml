@@ -25,6 +25,8 @@ jobs:
           node-version: 22
       - name: Validate every page
         run: npx --yes html-validate@9 index.html 404.html creative.html shenmu/index.html tiger/index.html
+      - name: Check every image the pages point at exists
+        run: node tools/check-images.mjs index.html 404.html creative.html shenmu/index.html tiger/index.html
 
   deploy:
     if: github.event_name != 'pull_request'
