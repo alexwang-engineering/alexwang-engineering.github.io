@@ -101,8 +101,11 @@ On a phone the layout becomes one column.
 - The 3D pages bundle their own copy of three.js (`shenmu/vendor/`,
   `tiger/vendor/`) instead of loading it from a CDN.
 - Screenshots of projects are in `img/`; album covers in the YT Sofa Remote
-  pictures are blurred because they belong to the artists.
+  pictures are blurred because they belong to the artists. Each one is served
+  as WebP with the JPEG as a fallback, which halves what the two pages download
+  (about 0.8 MB instead of 1.8 MB with every picture loaded).
 - Each content page has share-card tags (title, description and a screenshot), and
   `sitemap.xml` lists the site's pages and the apps served under this address.
-- On every push to `main`, GitHub Actions validates the HTML and then deploys
+- On every push to `main`, GitHub Actions validates the HTML, checks that every
+  image a page points at exists (`tools/check-images.mjs`), and then deploys
   the site to GitHub Pages.
