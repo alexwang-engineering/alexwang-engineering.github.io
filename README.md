@@ -103,7 +103,10 @@ On a phone the layout becomes one column.
 - Screenshots of projects are in `img/`; album covers in the YT Sofa Remote
   pictures are blurred because they belong to the artists. Each one is served
   as WebP with the JPEG as a fallback, which halves what the two pages download
-  (about 0.8 MB instead of 1.8 MB with every picture loaded).
+  (about 0.8 MB instead of 1.8 MB with every picture loaded). Phones with a
+  pixel ratio up to about 2 get a 720-pixel-wide WebP (`-720.webp`, phone
+  screenshots `-400.webp`) through `srcset` and `sizes`, about half the bytes
+  again; sharper screens and desktops still get the full-size file.
 - Each content page has share-card tags (title, description and a screenshot), and
   `sitemap.xml` lists the site's pages and the apps served under this address.
 - On every push to `main`, GitHub Actions validates the HTML, checks that every

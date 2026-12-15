@@ -10,7 +10,11 @@ let missing = 0
 let checked = 0
 for (const page of pages) {
   const html = readFileSync(page, 'utf8')
-  const refs = [...html.matchAll(/(?:src|srcset|content|href)="([^"]+\.(?:jpe?g|png|webp|svg))"/g)].map((m) => m[1])
+  const refs = [
+    ...[...html.matchAll(/(?:src|content|href)="([^"]+\.(?:jpe?g|png|webp|svg))"/g)].map((m) => m[1]),
+    // A srcset lists candidates as "path width, path width".
+    ...[...html.matchAll(/\ssrcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((c) => c.trim().split(/\s+/)[0])),
+  ]
   for (const ref of refs) {
     let file
     if (ref.startsWith(site)) file = ref.slice(site.length)
@@ -23,12 +27,13 @@ for (const page of pages) {
     }
   }
 }
-// The Nebula tabs on creative.html swap to img/nebula-<mode>.{webp,jpg} in script.
+// The Nebula tabs on creative.html swap to img/nebula-<mode>{-720.webp,.webp,.jpg} in script.
 for (const mode of ['galaxy', 'aurora', 'planet', 'flow']) {
-  for (const ext of ['webp', 'jpg']) {
+  for (const ext of ['webp', '720.webp', 'jpg']) {
     checked++
-    if (!existsSync(`img/nebula-${mode}.${ext}`)) {
-      console.error(`creative.html tabs: img/nebula-${mode}.${ext} does not exist`)
+    const file = ext === '720.webp' ? `img/nebula-${mode}-720.webp` : `img/nebula-${mode}.${ext}`
+    if (!existsSync(file)) {
+      console.error(`creative.html tabs: ${file} does not exist`)
       missing++
     }
   }
