@@ -98,7 +98,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 <section class="dock" id="dock" aria-label="季节与时间">
   <div class="row1">
     <div class="nowbox"><div id="now" aria-live="polite">春天的清晨</div><div id="line">花瓣落在注连绳上，铃还没有响。</div></div>
-    <button type="button" class="pill" id="look" aria-label="镜头靠近这一季的小动物">看看兔子</button>
+    <button type="button" class="pill" id="look" title="镜头靠近这一季的小动物">看看兔子</button>
     <button type="button" class="pill" id="auto" aria-pressed="false">四季流转</button>
     <button type="button" class="pill" id="snd" aria-pressed="false">声音</button>
     <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
@@ -114,7 +114,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <div>
       <p class="cap">时辰</p>
       <div class="times" id="times" role="group" aria-label="时辰">
-        <button type="button" data-t="0" title="清晨" aria-label="清晨">朝</button><button type="button" data-t="1" title="正午" aria-label="正午">昼</button><button type="button" data-t="2" title="黄昏" aria-label="黄昏">夕</button><button type="button" data-t="3" title="夜晚" aria-label="夜晚">夜</button>
+        <button type="button" data-t="0" title="清晨" aria-label="朝，清晨" aria-pressed="false">朝</button><button type="button" data-t="1" title="正午" aria-label="昼，正午" aria-pressed="false">昼</button><button type="button" data-t="2" title="黄昏" aria-label="夕，黄昏" aria-pressed="false">夕</button><button type="button" data-t="3" title="夜晚" aria-label="夜，夜晚" aria-pressed="false">夜</button>
       </div>
     </div>
   </div>
@@ -857,12 +857,14 @@ function apply(){const ds=Math.abs(sCur-lastS)>.0005,dtm=Math.abs(tCur-lastT)>.0
   const si=Math.round(wrap4(sCur))%4,ti=Math.round(wrap4(tCur))%4;$('line').textContent=LINES[si][ti];
   $('now').textContent=['春天','夏天','秋天','冬天'][si]+'的'+['清晨','正午','黄昏','夜晚'][ti];
   if(!focus)look.textContent='看看'+zoo[si].name;
-  ticks.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===si));times.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===ti));
+  // The current season and time: highlighted, and pressed for screen readers.
+  const mark=(b,on)=>{if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}};
+  ticks.querySelectorAll('button').forEach((b,i)=>mark(b,i===si));times.querySelectorAll('button').forEach((b,i)=>mark(b,i===ti));
 }
 
 /* ================= UI ================= */
 const ticks=$('ticks'),times=$('times'),sl=$('sl'),look=$('look');let focus=false,fly=null,dragging=false;
-ticks.innerHTML=['春','夏','秋','冬'].map((s,i)=>`<button type="button" data-v="${i}" style="left:calc(${i/3} * (100% - 22px) + 11px)" aria-label="${['春天','夏天','秋天','冬天'][i]}">${s}</button>`).join('');
+ticks.innerHTML=['春','夏','秋','冬'].map((s,i)=>`<button type="button" data-v="${i}" style="left:calc(${i/3} * (100% - 22px) + 11px)" aria-label="${['春天','夏天','秋天','冬天'][i]}" aria-pressed="false">${s}</button>`).join('');
 const toward=(cur,k)=>{let d=((k-cur)%4+4)%4;if(d>2)d-=4;return cur+d};
 const stopAuto=()=>{auto=false;$('auto').setAttribute('aria-pressed','false')};
 sl.addEventListener('input',()=>{stopAuto();sCur=wrap4(sCur);if(sCur>3)sCur=sCur>3.5?0:3;sTar=+sl.value});
@@ -875,8 +877,8 @@ $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;A
 const HOME={t:V(0,7.6,-1),p:V(21,12.5,39)};
 function flyTo(t,p,dur=1.8){fly={t0:ctr.target.clone(),p0:cam.position.clone(),t1:t,p1:p,u:0,dur};ctr.autoRotate=false}
 look.addEventListener('click',()=>{focus=!focus;
-  if(focus){const a=animalAt(),d=cam.position.clone().sub(a).setY(0).normalize();flyTo(a.clone().setY(a.y+.55),a.clone().add(d.multiplyScalar(4.4)).setY(a.y+1.9));look.textContent='回到神木';look.setAttribute('aria-label','镜头回到神木全景')}
-  else{flyTo(HOME.t.clone(),HOME.p.clone());look.setAttribute('aria-label','镜头靠近这一季的小动物');lastS=-9}});
+  if(focus){const a=animalAt(),d=cam.position.clone().sub(a).setY(0).normalize();flyTo(a.clone().setY(a.y+.55),a.clone().add(d.multiplyScalar(4.4)).setY(a.y+1.9));look.textContent='回到神木';look.title='镜头回到神木全景'}
+  else{flyTo(HOME.t.clone(),HOME.p.clone());look.title='镜头靠近这一季的小动物';lastS=-9}});
 // click to ring the bell, bless the tree, or startle an animal
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downXY=null;
 cv.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY]});
