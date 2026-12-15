@@ -35,6 +35,8 @@ body{font:400 16.5px/1.65 Geist,system-ui,sans-serif;color:var(--ink);background
 .top{position:sticky;top:0;z-index:5;background:#0b0b0ccc;backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
 .top b{font-weight:500;font-size:15.5px}.top nav{display:flex;gap:28px}
+/* Under 375px the five links do not fit: the row scrolls instead of widening the page. The padding keeps focus outlines inside the scroll box. */
+@media (max-width:374px){.top nav{min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px;margin:-6px}.top nav::-webkit-scrollbar{display:none}.top nav.more{-webkit-mask-image:linear-gradient(to left,transparent,#000 36px);mask-image:linear-gradient(to left,transparent,#000 36px)}}
 .top nav a{text-decoration:none;font-size:14.5px;color:var(--soft);transition:color .2s}.top nav a:hover{color:var(--ink)}
 .hero{position:relative;overflow:hidden;padding:120px 0 96px}
 .hero::before{content:"";position:absolute;right:-12%;top:-30%;width:70%;height:120%;background:radial-gradient(closest-side,#dcc9a31c,transparent 70%);pointer-events:none}
@@ -122,6 +124,9 @@ html{color-scheme:dark;scrollbar-color:#3a3a40 #0b0b0c}
 <section class="end" id="contact" aria-labelledby="h-c"><div class="wrap"><h2 id="h-c">Contact</h2><a class="mail" href="mailto:Alex_wang2005@outlook.com">Alex_wang2005@outlook.com</a><dl class="cl"><div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/AlexWang2005">linkedin.com/in/AlexWang2005</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/alexwang-engineering">github.com/alexwang-engineering</a></dd></div><div><dt>Location</dt><dd>London, UK</dd></div></dl><footer>Alex Wang, 2026</footer></div></section></main>
 <script>(function(){var d=new Date(),t=d.getFullYear()+(d.getMonth()+d.getDate()/31)/12,x0=2023.5,x1=2028;
 if(t>x0&&t<x1){var g=document.getElementById('now');g.setAttribute('transform','translate('+((t-x0)/(x1-x0)*1000).toFixed(1)+',0)');g.removeAttribute('hidden');}})();
+</script>
+<script>(function(){var n=document.querySelector('.top nav');function f(){n.classList.toggle('more',n.scrollLeft+n.clientWidth<n.scrollWidth-2)}
+n.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})();
 </script>
 </body>
 </html>
