@@ -27,6 +27,11 @@ jobs:
         run: npx --yes html-validate@9 index.html 404.html creative.html shenmu/index.html tiger/index.html
       - name: Check every image the pages point at exists
         run: node tools/check-images.mjs index.html 404.html creative.html shenmu/index.html tiger/index.html
+      - name: Check accessibility with axe in Chromium (phone and desktop widths)
+        run: |
+          npm ci --prefix tools
+          (cd tools && npx playwright install --with-deps chromium)
+          node tools/check-a11y.mjs index.html 404.html creative.html shenmu/index.html tiger/index.html
 
   deploy:
     if: github.event_name != 'pull_request'

@@ -1,0 +1,10 @@
+{
+  "name": "site-checks",
+  "private": true,
+  "description": "Tools for CI checks of the site; not part of the published pages.",
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.66.0"
+  }
+}
