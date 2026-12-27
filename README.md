@@ -12,7 +12,7 @@ Every visitor sees the site for the first time, so each part says plainly what
 it is, and everything shown is real: real roles, real coursework, and real
 screenshots of software I have built.
 
-![The first screen: "Alex Wang", with "Jinglong (Alex) Wang" and a Download CV (PDF) link under the name, then MSc Engineering with Management student at King's College London working towards a graduate role in project management, with LinkedIn, email, GitHub and Outside study buttons](docs/readme/first-screen.jpg)
+![The first screen: "Alex Wang", with "Jinglong (Alex) Wang" and a Download CV (PDF) link under the name, then "I've seen HS2 from both the site and the commercial side. Now I'm studying Engineering with Management at King's College London.", with LinkedIn, email, GitHub and Outside study buttons](docs/readme/first-screen.jpg)
 
 *All pictures on this page are screenshots of the live site at 1440 × 900.*
 
