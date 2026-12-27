@@ -39,7 +39,7 @@ managing risk and safety, leading a team, and setting requirements.
 ### Site experience and King's
 
 The two HS2 roles with what I did on each, then the MSc: the group project I
-manage, my systems-engineering coursework, and my individual project on King's
+managed, my systems-engineering coursework, and my individual project on King's
 estates maintenance.
 
 ![Site experience: Junior Engineer at Bromford Intermediate Shaft and Junior Quantity Surveyor, with what each involved](docs/readme/site-experience.jpg)
