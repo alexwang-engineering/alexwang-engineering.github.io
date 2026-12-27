@@ -58,7 +58,7 @@ grew out of my HS2 placements.
 
 ![NotchScript: a teleprompter that opens out of the MacBook notch, shown in four stages from the bare notch to three lines of the script](docs/readme/project-notchscript.jpg)
 
-![Calorie Snap: three phone screens, Today, a food sheet with the front-of-pack label, and the Week view](docs/readme/project-calorie-snap.jpg)
+![Calorie Snap: three phone screens, Today, a food sheet with the front-of-pack label, and the month calendar](docs/readme/project-calorie-snap.jpg)
 
 ![ToolRadar: the radar of developer tools by category and the ranked list](docs/readme/project-toolradar.jpg)
 
