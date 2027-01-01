@@ -28,7 +28,7 @@ for (const page of pages) {
   }
 }
 // The Nebula tabs on creative.html swap to img/nebula-<mode>{-720.webp,.webp,.jpg} in script.
-for (const mode of ['galaxy', 'aurora', 'planet', 'flow']) {
+for (const mode of ['galaxy', 'aurora', 'planet', 'flow', 'vinyl']) {
   for (const ext of ['webp', '720.webp', 'jpg']) {
     checked++
     const file = ext === '720.webp' ? `img/nebula-${mode}-720.webp` : `img/nebula-${mode}.${ext}`

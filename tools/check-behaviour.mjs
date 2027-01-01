@@ -1,0 +1,109 @@
+// Opens the pages in Chromium and checks what they do, not only how they are written.
+//
+//   node tools/check-behaviour.mjs
+import assert from 'node:assert/strict'
+import { base, browser, server } from './serve.mjs'
+
+let failures = 0
+async function check(name, run) {
+  try {
+    await run()
+    console.log(`✓ ${name}`)
+  } catch (error) {
+    failures++
+    console.log(`✗ ${name}\n    ${error.message}`)
+  }
+}
+
+// A page without the network beyond this site, closed again after use.
+async function open(path, use, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...options })
+  await context.route(url => url.protocol !== 'blob:' && !url.href.startsWith(base), route => route.abort())
+  const page = await context.newPage()
+  try {
+    await page.goto(base + path, { waitUntil: 'load' })
+    await use(page, context)
+  } finally {
+    await context.close()
+  }
+}
+const phone = { viewport: { width: 320, height: 640 } }
+
+await check('no page is wider than a 320 px phone', async () => {
+  for (const path of ['', '404.html', 'creative.html', 'tiger/']) {
+    await open(path, async page => {
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, path || 'index.html')
+    }, phone)
+  }
+})
+
+await check('a button is tall enough for its text', async () => {
+  for (const path of ['', 'creative.html', '404.html']) {
+    await open(path, async page => {
+      const cut = await page.$$eval('.btn', all => all.filter(b => b.scrollHeight > b.clientHeight + 1).map(b => b.textContent))
+      assert.deepEqual(cut, [], path)
+    }, phone)
+  }
+})
+
+await check('the email address stays on one line', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      const lines = await page.$eval('.mail', mail => mail.getBoundingClientRect().height / parseFloat(getComputedStyle(mail).lineHeight))
+      assert.ok(lines < 1.5, `${path}: ${lines} lines`)
+    }, phone)
+  }
+})
+
+await check('the list of projects leads to every project', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      assert.deepEqual(await page.$$eval('.jump a', all => all.map(a => a.hash.slice(1))), await page.$$eval('.proj', all => all.map(p => p.id)))
+      await page.click('.jump li:last-child a')
+      const [top, header] = await page.evaluate(() => [document.querySelector('.proj:last-of-type .ph').getBoundingClientRect().top, document.querySelector('.top').getBoundingClientRect().bottom])
+      assert.ok(top >= header && top < 300, `${path}: heading at ${top}, header ends at ${header}`)
+    })
+  }
+})
+
+await check('the header marks the section on screen', async () => {
+  await open('', async page => {
+    const current = () => page.$$eval('.top nav a[aria-current]', all => all.map(a => a.textContent))
+    assert.deepEqual(await current(), [])
+    for (const [id, label] of [['approach', 'How I work'], ['projects', 'Projects'], ['contact', 'Contact'], ['experience', 'Experience']]) {
+      await page.evaluate(id => document.getElementById(id).scrollIntoView(), id)
+      await page.waitForTimeout(100)
+      assert.deepEqual(await current(), [label])
+    }
+  })
+})
+
+await check('the email address can be copied', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async (page, context) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+      await page.click('#copy')
+      await page.waitForFunction(() => document.getElementById('copied').textContent === 'Copied.')
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.textContent('.mail'))
+    })
+  }
+})
+
+await check('the tank viewer shows the model, or says why it cannot', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    assert.notEqual(await page.textContent('#m-hull'), '–')
+  })
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null })
+  await page.goto(`${base}tiger/`)
+  await page.waitForFunction(() => document.getElementById('status').textContent.includes('cannot show 3D'))
+  await context.close()
+})
+
+// --- end of checks ---
+
+await browser.close()
+server.close()
+if (failures) process.exit(1)

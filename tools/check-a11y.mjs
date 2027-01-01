@@ -5,39 +5,9 @@
 //
 //   npm ci --prefix tools && npx --prefix tools playwright install chromium
 //   node tools/check-a11y.mjs index.html 404.html creative.html ...
-//
-// CHROME_PATH=/path/to/chrome uses an installed browser instead.
-import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
-import { createRequire } from 'node:module'
-import { extname, join, normalize, resolve } from 'node:path'
-
-const require = createRequire(new URL('./package.json', import.meta.url))
-const { chromium } = require('playwright')
-const AXE = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8')
-
-const ROOT = resolve(new URL('..', import.meta.url).pathname)
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.mjs': 'text/javascript',
-  '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.woff2': 'font/woff2', '.glb': 'model/gltf-binary', '.pdf': 'application/pdf', '.ico': 'image/x-icon', '.mp4': 'video/mp4' }
-
-const server = createServer(async (req, res) => {
-  let path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))
-  if (path.endsWith('/')) path += 'index.html'
-  const file = join(ROOT, path)
-  if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return }
-  try {
-    const body = await readFile(file)
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body)
-  } catch {
-    res.writeHead(404).end()
-  }
-})
-await new Promise(ok => server.listen(0, '127.0.0.1', ok))
-const base = `http://127.0.0.1:${server.address().port}/`
+import { AXE, base, browser, server } from './serve.mjs'
 
 const pages = process.argv.slice(2)
-const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {})
 let failures = 0
 for (const width of [390, 1280]) {
   const context = await browser.newContext({ viewport: { width, height: 900 } })
