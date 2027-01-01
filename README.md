@@ -12,7 +12,7 @@ Every visitor sees the site for the first time, so each part says plainly what
 it is, and everything shown is real: real roles, real coursework, and real
 screenshots of software I have built.
 
-![The first screen: "From HS2 site work to project controls.", the introduction, the fact list and a Download CV button, with my programme from the Lancaster BEng to a 2027 graduate role as five tiles along the bottom](docs/readme/first-screen.jpg)
+![The first screen: "From HS2 site work to project controls.", the introduction, the fact list and a Download CV button](docs/readme/first-screen.jpg)
 
 *All pictures on this page are screenshots of this repository's pages at 1440 × 900.*
 
@@ -22,9 +22,14 @@ screenshots of software I have built.
 
 The first screen says where I come from and where I am going, with my full
 name, the CV as a PDF ([`cv/Alex_Wang_CV.pdf`](cv/Alex_Wang_CV.pdf)) in the
-header, a short fact list, and my programme as five tiles: the degree at
+header and a short fact list. The headline rises in when the page opens.
+
+Below it, my programme from 2023 to 2027 as a timeline: the degree at
 Lancaster, the two HS2 placements, the MSc at King's and the graduate role I am
-working towards. The headline and tiles rise in when the page opens.
+working towards, with a line for today. The bars draw themselves in, and a
+slider lets a visitor drag through time and read what I was doing in any month.
+
+![My programme, 2023 to 2027, dragged to Sep 2025: the Lancaster degree and the Bromford Intermediate Shaft placement are highlighted and the line reads what I was doing then](docs/readme/programme.jpg)
 
 ### How I work on a project
 
