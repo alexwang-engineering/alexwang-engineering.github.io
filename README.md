@@ -72,8 +72,10 @@ Controls Dashboard comes first because it grew out of my HS2 placements.
 
 ![ToolRadar: the radar of developer tools by category and the ranked list](docs/readme/project-toolradar.jpg)
 
-Below the projects, a line points to the Nebula music player and the Tonight
-video player on the Outside study page. The page ends with my Lancaster degree and how to contact me.
+Below the projects, a strip of three pictures leads to the Outside study page.
+
+![Outside study strip: the Nebula music player, the Tonight video player and The Sacred Tree, with a button to see all five](docs/readme/outside-strip.jpg)
+ The page ends with my Lancaster degree and how to contact me.
 A mistyped link shows a 404 page in the same style with links back in.
 
 ## Outside study
@@ -100,12 +102,16 @@ The Sacred Tree and the Tiger I viewer are real 3D pages in this repository
 
 <img src="docs/readme/phone.jpg" width="300" alt="The first screen on a phone: the name, the introduction and the buttons in one column">
 
-On a phone the layout becomes one column and the section links scroll
-sideways under the name.
+On a phone the layout becomes one column and the section links sit in one
+row under the name. After a role is picked, the evidence that does not fit
+folds behind a "Show the other" button.
 
 ## How it works
 
 - Two static pages, `index.html` and `creative.html`, with no build step.
+- The footer has a Copy button for the email address, and the page prints as a
+  plain black-on-white copy without the controls.
+- The Today line on the programme follows the visitor's date.
 - The Bricolage Grotesque and Figtree fonts are served from this repository
   (`fonts/`), so the two main pages load no third-party fonts. The two 3D pages use Google Fonts for their
   titles.
