@@ -191,6 +191,18 @@ await check('a look of Nebula is fetched before its button is pressed', async ()
   })
 })
 
+await check('the pages print black on white', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      await page.emulateMedia({ media: 'print' })
+      assert.equal(await page.$eval('body', b => getComputedStyle(b).backgroundColor), 'rgb(255, 255, 255)')
+      assert.ok(await page.isHidden('.top'))
+      const pale = await page.$$eval('p, li, h1, h2, h3, dd', all => all.filter(e => e.offsetParent && parseInt(getComputedStyle(e).color.slice(4)) > 110).map(e => e.textContent.slice(0, 40)))
+      assert.deepEqual(pale, [])
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()

@@ -116,6 +116,12 @@ html{color-scheme:dark;scrollbar-color:#3a3a40 #0b0b0c}
 html{scroll-padding-top:68px}
 button.btn{font-family:inherit;color:inherit;cursor:pointer}.copy{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--soft);font-size:14.5px}[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.full{white-space:nowrap}.full a{display:inline-block;padding:3px 0;color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}.full a:hover{color:var(--gold)}
+@media print{ /* Black on white, without what only works on a screen. */
+:root{--bg:#fff;--panel:#fff;--ink:#000;--soft:#444;--line:#bbb;--gold:#555}html{color-scheme:light}
+.top,.skip,.cta,.links,.tabs,.jump,.copy,.full,.hero::before,.end::before{display:none!important}
+.row p,.job li,.pd,.src a{color:#000}.wrap{padding:0;max-width:none}.hero{padding:0}.hero h1{font-size:44pt}.hero .cols{margin-top:18pt}.sec,.proj,.end{padding-top:26pt}.mail{font-size:16pt}
+.row,.job,.proj figure,.chart,.ph,h2{break-inside:avoid}.ph,h2,.head{break-after:avoid}.media img{max-height:9cm;width:auto;max-width:100%;box-shadow:none}
+.prog .bar,.prog .b0,.prog .b3{fill:#999}.prog .lb,.prog .sm{stroke:#fff}}
 </style>
 </head>
 <body>
