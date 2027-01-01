@@ -330,6 +330,17 @@ await check('the header on a phone reaches every section and the Outside study p
   }, phone)
 })
 
+await check('the programme on a phone marks what is happening now', async () => {
+  for (const [date, now] of [['2027-01-15', ['MSc Engineering with Management Now']], ['2028-03-01', []]]) {
+    const context = await browser.newContext(phone)
+    const page = await context.newPage()
+    await page.clock.setFixedTime(new Date(`${date}T12:00:00Z`))
+    await page.goto(base)
+    assert.deepEqual(await page.$$eval('.proglist li:has(em) b', all => all.map(b => b.textContent)), now)
+    await context.close()
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
