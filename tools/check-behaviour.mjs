@@ -1,0 +1,44 @@
+// Opens the pages in Chromium and checks what they do, not only how they are written.
+//
+//   node tools/check-behaviour.mjs
+import assert from 'node:assert/strict'
+import { base, browser, server } from './serve.mjs'
+
+let failures = 0
+async function check(name, run) {
+  try {
+    await run()
+    console.log(`✓ ${name}`)
+  } catch (error) {
+    failures++
+    console.log(`✗ ${name}\n    ${error.message}`)
+  }
+}
+
+// A page without the network beyond this site, closed again after use.
+async function open(path, use, options = {}) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', ...options })
+  await context.route(url => url.protocol !== 'blob:' && !url.href.startsWith(base), route => route.abort())
+  const page = await context.newPage()
+  try {
+    await page.goto(base + path, { waitUntil: 'load' })
+    await use(page, context)
+  } finally {
+    await context.close()
+  }
+}
+const phone = { viewport: { width: 320, height: 640 } }
+
+await check('no page is wider than a 320 px phone', async () => {
+  for (const path of ['', '404.html', 'creative.html', 'tiger/']) {
+    await open(path, async page => {
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320, path || 'index.html')
+    }, phone)
+  }
+})
+
+// --- end of checks ---
+
+await browser.close()
+server.close()
+if (failures) process.exit(1)

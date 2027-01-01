@@ -32,6 +32,8 @@ jobs:
           npm ci --prefix tools
           (cd tools && npx playwright install --with-deps chromium)
           node tools/check-a11y.mjs index.html 404.html creative.html shenmu/index.html tiger/index.html
+      - name: Check what the pages do
+        run: node tools/check-behaviour.mjs
 
   deploy:
     if: github.event_name != 'pull_request'
