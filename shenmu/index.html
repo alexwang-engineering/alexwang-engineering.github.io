@@ -985,7 +985,8 @@ sl.addEventListener('pointerdown',()=>dragging=true);addEventListener('pointerup
 ticks.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopAuto();sTar=toward(sCur,+b.dataset.v)});
 times.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopAuto();tTar=toward(tCur,+b.dataset.t)});
 $('auto').addEventListener('click',e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto)});
-$('fx').addEventListener('click',e=>{fxOn=!fxOn;e.currentTarget.setAttribute('aria-pressed',fxOn)});
+try{if(localStorage.getItem('shenmu-fx')==='off'){fxOn=false;$('fx').setAttribute('aria-pressed','false')}}catch{}
+$('fx').addEventListener('click',e=>{fxOn=!fxOn;try{localStorage.setItem('shenmu-fx',fxOn?'on':'off')}catch{}e.currentTarget.setAttribute('aria-pressed',fxOn)});
 $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;AU.on=!AU.on;if(AU.ctx.state==='suspended')AU.ctx.resume();AU.master.gain.setTargetAtTime(AU.on?.9:0,AU.ctx.currentTime,.4);e.currentTarget.setAttribute('aria-pressed',AU.on)});
 // No birdsong from a tab nobody is looking at.
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()});

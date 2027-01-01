@@ -397,6 +397,17 @@ await check('without JavaScript the 3D pages say what is missing', async () => {
   }
 })
 
+await check('the shrine scene remembers the painted look', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    await page.click('#moreBtn')
+    await page.click('#fx')
+    await page.reload()
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    assert.equal(await page.getAttribute('#fx', 'aria-pressed'), 'false')
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
