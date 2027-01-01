@@ -341,6 +341,15 @@ await check('the programme on a phone marks what is happening now', async () => 
   }
 })
 
+await check('a mistyped address gets a link to what it names', async () => {
+  for (const [path, href] of [['projects/Tonight.html', '/creative.html#tonight'], ['cv.pdf', '/cv/Alex_Wang_CV.pdf'], ['nothing-here', null]]) {
+    await open(path, async page => {
+      assert.equal(await page.isVisible('#guess'), href !== null, path)
+      if (href) assert.equal(await page.getAttribute('#guess a', 'href'), href)
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
