@@ -218,6 +218,15 @@ await check('the shrine scene speaks English and Chinese', async () => {
   await open('shenmu/', async page => assert.equal(await page.textContent('#goQuiet'), '安静进入'), { locale: 'zh-CN' })
 })
 
+await check('both 3D pages lead back to the place they were opened from', async () => {
+  for (const path of ['shenmu/', 'tiger/']) {
+    await open(path, async page => {
+      await page.click('.back')
+      await page.waitForURL(/creative\.html#(shenmu|tiger)$/)
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
