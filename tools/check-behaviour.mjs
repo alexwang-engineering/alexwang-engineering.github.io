@@ -46,6 +46,15 @@ await check('a button is tall enough for its text', async () => {
   }
 })
 
+await check('the email address stays on one line', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      const lines = await page.$eval('.mail', mail => mail.getBoundingClientRect().height / parseFloat(getComputedStyle(mail).lineHeight))
+      assert.ok(lines < 1.5, `${path}: ${lines} lines`)
+    }, phone)
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
