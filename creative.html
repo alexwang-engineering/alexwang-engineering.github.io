@@ -122,9 +122,10 @@ button.btn{font-family:inherit;color:inherit;cursor:pointer}.copy{display:flex;a
 .row p,.job li,.pd,.src a{color:#000}.wrap{padding:0;max-width:none}.hero{padding:0}.hero h1{font-size:44pt}.hero .cols{margin-top:18pt}.sec,.proj,.end{padding-top:26pt}.mail{font-size:16pt}
 .row,.job,.proj figure,.chart,.ph,h2{break-inside:avoid}.ph,h2,.head{break-after:avoid}.media img{max-height:9cm;width:auto;max-width:100%;box-shadow:none}
 .prog .bar,.prog .b0,.prog .b3{fill:#999}.prog .lb,.prog .sm{stroke:#fff}}
+footer a{text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
 </style>
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><b>Alex Wang</b><nav aria-label="Pages"><a href="./">Home</a><a href="creative.html" aria-current="page">Creative</a><a href="./#contact">Contact</a></nav></div></header>
 <main id="main"><section class="hero"><div class="wrap"><h1>Outside study</h1>
@@ -162,7 +163,7 @@ button.btn{font-family:inherit;color:inherit;cursor:pointer}.copy{display:flex;a
 <div class="links"><a class="btn main" href="tiger/">Open the 3D viewer</a></div></article>
 </section>
 
-<section class="end" id="contact" aria-labelledby="h-c"><div class="wrap"><h2 id="h-c">Contact</h2><a class="mail" href="mailto:Alex_wang2005@outlook.com">Alex_wang2005@outlook.com</a><p class="copy"><button type="button" class="btn" id="copy" hidden>Copy email address</button><span id="copied" role="status"></span></p><footer><a href="./">Back to the main page</a> &middot; Alex Wang, 2026</footer></div></section></main>
+<section class="end" id="contact" aria-labelledby="h-c"><div class="wrap"><h2 id="h-c">Contact</h2><a class="mail" href="mailto:Alex_wang2005@outlook.com">Alex_wang2005@outlook.com</a><p class="copy"><button type="button" class="btn" id="copy" hidden>Copy email address</button><span id="copied" role="status"></span></p><footer><a href="./">Back to the main page</a> &middot; <a href="#top">Back to the top</a> &middot; Alex Wang</footer></div></section></main>
 <script>(function(){var img=document.getElementById("neb-img"),webp=img.previousElementSibling,tabs=[].slice.call(document.querySelectorAll("#neb .tabs button"));
 /* Fetch a look when the pointer or the keyboard reaches its button, so that it is there when pressed. */
 function warm(){if(this.warm)return;this.warm=new Image();this.warm.sizes=webp.sizes;this.warm.srcset="img/nebula-"+this.dataset.img+"-720.webp 720w, img/nebula-"+this.dataset.img+".webp 1200w"}

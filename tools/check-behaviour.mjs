@@ -310,6 +310,15 @@ await check('the CV can be reached from the start and from the contact section',
   })
 })
 
+await check('the bottom of a page leads back to the top', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      await page.click('footer a[href="#top"]')
+      await page.waitForFunction(() => scrollY === 0)
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
