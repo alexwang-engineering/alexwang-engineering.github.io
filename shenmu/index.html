@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .title h1{margin:0;writing-mode:vertical-rl;font:800 56px/1 "Shippori Mincho B1",serif;letter-spacing:.14em;color:#fff}
 .title p{margin:6px 0 0;writing-mode:vertical-rl;font:600 15px/1.9 "Shippori Mincho B1",serif;letter-spacing:.32em;color:rgba(255,255,255,.9)}
 .seal{writing-mode:horizontal-tb;display:grid;place-items:center;width:30px;height:30px;margin-top:8px;border-radius:5px;background:var(--shu);color:#fff;font:800 17px/1 "Shippori Mincho B1",serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.hint{position:fixed;left:20px;top:max(20px,env(safe-area-inset-top));max-width:260px;font-size:13px;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.5);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.hint{position:fixed;left:20px;top:max(20px,env(safe-area-inset-top));max-width:290px;padding:10px 14px;border-radius:12px;background:var(--sumi);font-size:13px;color:rgba(255,255,255,.92);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .hint.show{opacity:1}
 @media(max-width:600px){.title h1{font-size:40px}.title p{font-size:13px}.hint{display:none}}
 </style>
@@ -73,13 +73,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 .times button{width:42px;height:40px;border:0;border-radius:9px;background:none;color:var(--soft);font:600 18px "Shippori Mincho B1",serif;cursor:pointer}
 .times button.on{background:rgba(243,237,226,.92);color:#1c1a17}
 .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:600px){.row2{grid-template-columns:1fr}.nowbox{width:100%}#now{font-size:18px}.pill{font-size:12.5px;padding:0 10px}.times{justify-content:space-between}.times button{flex:1}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.nowbox{width:100%}#now{font-size:18px}#line{white-space:normal}:lang(en) .ticks button:first-child{transform:translateX(-11px)}:lang(en) .ticks button:last-child{transform:translateX(calc(-100% + 11px))}.pill{font-size:12.5px;padding:0 10px}.times{justify-content:space-between}.times button{flex:1}}
 </style>
 <style>
 #intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(18,26,46,.55),rgba(6,9,18,.92));transition:opacity 1.8s ease;z-index:5}
 .back{position:fixed;left:20px;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;padding:6px 0;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.7);text-underline-offset:4px}
 @media(max-width:1120px){.back{bottom:auto;top:max(14px,env(safe-area-inset-top))}.hint{top:max(50px,calc(env(safe-area-inset-top) + 36px))}}
 #skip{position:fixed;right:20px;bottom:max(16px,env(safe-area-inset-bottom));background:var(--sumi);z-index:4}
+.nojs{position:fixed;inset:0;z-index:9;margin:0;padding:70px 24px;background:#0c1222}
 #intro.gone{opacity:0;pointer-events:none}
 .veil{display:flex;flex-direction:row-reverse;align-items:center;gap:34px;padding:24px}
 .veil h2{margin:0;writing-mode:vertical-rl;font:800 clamp(64px,11vw,118px)/1 "Shippori Mincho B1",serif;letter-spacing:.18em;color:#fff}
@@ -98,6 +99,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 </head>
 <body>
 <main>
+<noscript><p class="nojs">这个场景需要 JavaScript。This scene needs JavaScript. <a href="../img/shenmu-autumn.jpg">看一张图片 / See a picture</a></p></noscript>
 <a class="back" href="../creative.html#shenmu">回到 Alex Wang 的页面</a>
 <canvas id="c" role="img" aria-label="可环绕旋转的神木三维场景"></canvas>
 <div class="title" id="title"><h1 lang="ja">神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
@@ -112,9 +114,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <button type="button" class="pill" id="look" title="镜头靠近这一季的小动物">看看兔子</button>
     <button type="button" class="pill" id="auto" aria-pressed="false">四季流转</button>
     <button type="button" class="pill" id="snd" aria-pressed="false">声音</button>
-    <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
     <button type="button" class="pill" id="moreBtn" aria-expanded="false" aria-controls="more">更多</button>
     <div class="more" id="more" hidden>
+      <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
       <button type="button" class="pill" id="pic">保存图片</button>
       <button type="button" class="pill" id="link">复制这一刻的链接</button>
       <button type="button" class="pill" id="full" aria-pressed="false" hidden>全屏</button>
@@ -983,7 +985,8 @@ sl.addEventListener('pointerdown',()=>dragging=true);addEventListener('pointerup
 ticks.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopAuto();sTar=toward(sCur,+b.dataset.v)});
 times.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stopAuto();tTar=toward(tCur,+b.dataset.t)});
 $('auto').addEventListener('click',e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto)});
-$('fx').addEventListener('click',e=>{fxOn=!fxOn;e.currentTarget.setAttribute('aria-pressed',fxOn)});
+try{if(localStorage.getItem('shenmu-fx')==='off'){fxOn=false;$('fx').setAttribute('aria-pressed','false')}}catch{}
+$('fx').addEventListener('click',e=>{fxOn=!fxOn;try{localStorage.setItem('shenmu-fx',fxOn?'on':'off')}catch{}e.currentTarget.setAttribute('aria-pressed',fxOn)});
 $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;AU.on=!AU.on;if(AU.ctx.state==='suspended')AU.ctx.resume();AU.master.gain.setTargetAtTime(AU.on?.9:0,AU.ctx.currentTime,.4);e.currentTarget.setAttribute('aria-pressed',AU.on)});
 // No birdsong from a tab nobody is looking at.
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()});

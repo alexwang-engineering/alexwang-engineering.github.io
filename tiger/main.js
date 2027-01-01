@@ -209,11 +209,12 @@ function showStats() {
   if (!cur) return;
   $('s-tris').textContent = Math.round(cur.tris).toLocaleString('en-GB');
   $('s-nodes').textContent = `${cur.meshes} nodes, ${cur.geoms.size} unique meshes`;
-  $('m-hull').textContent = fmt(cur.size.hull);
-  $('m-gun').textContent = fmt(cur.size.lengthGun);
-  $('m-tracks').textContent = fmt(cur.size.tracks);
-  $('m-width').textContent = fmt(cur.size.width);
-  $('m-height').textContent = fmt(cur.size.height);
+  for (const [id, metres] of Object.entries({ hull: cur.size.hull, gun: cur.size.lengthGun, tracks: cur.size.tracks, width: cur.size.width, height: cur.size.height })) {
+    const cell = $(`m-${id}`);
+    cell.textContent = fmt(metres);
+    const mm = Math.round((metres - Number(cell.previousElementSibling.textContent)) * 1000);
+    $(`d-${id}`).textContent = `${mm > 0 ? '+' : mm < 0 ? '−' : ''}${Math.abs(mm)} mm`;
+  }
   $('s-file').textContent = MODELS[state.lod].name;
 }
 
@@ -289,6 +290,18 @@ for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('cl
   camera.position.sub(controls.target).multiplyScalar(Number(b.dataset.zoom)).add(controls.target);
   controls.update();   // keeps the distance inside its limits
   dirty = true;
+});
+
+$('picture').addEventListener('click', () => {
+  renderer.render(scene, camera);   // drawn and read in one go: the canvas is empty after the browser has shown it
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tiger-i.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }, 'image/png');
 });
 
 $('reset').addEventListener('click', () => {

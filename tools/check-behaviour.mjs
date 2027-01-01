@@ -304,7 +304,7 @@ await check('the scene can be saved as a picture', async () => {
 
 await check('the CV can be reached from the start and from the contact section', async () => {
   await open('', async page => {
-    for (const place of ['.hero .cta', '#contact']) assert.equal(await page.getAttribute(`${place} a[href$=".pdf"]`, 'href'), 'cv/Alex_Wang_CV.pdf', place)
+    for (const place of ['.hero', '#contact']) assert.equal(await page.getAttribute(`${place} a[href$=".pdf"]`, 'href'), 'cv/Alex_Wang_CV.pdf', place)
     const response = await page.request.get(`${base}cv/Alex_Wang_CV.pdf`)
     assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-')
   })
@@ -325,6 +325,8 @@ await check('the header on a phone reaches every section and the Outside study p
     await page.waitForFunction(() => document.querySelector('.top nav a[aria-current]')?.textContent === 'Contact')
     const box = await page.locator('.top nav a[aria-current]').boundingBox()
     assert.ok(box.x >= 0 && box.x + box.width <= 320, JSON.stringify(box))
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.waitForFunction(() => document.querySelector('.top nav').scrollLeft === 0)
     await page.click('.top nav a[href="creative.html"]')
     await page.waitForURL(/creative/)
   }, phone)
@@ -356,6 +358,64 @@ await check('high contrast still shows which look is chosen', async () => {
     const colour = selector => page.$eval(selector, e => getComputedStyle(e).backgroundColor)
     assert.notEqual(await colour('.tabs [aria-pressed=true]'), await colour('.tabs [aria-pressed=false]'))
   })
+})
+
+await check("the scene's first row of controls stays one row", async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    const tops = await page.$$eval('.row1 > .pill', all => all.map(b => Math.round(b.getBoundingClientRect().top)))
+    assert.equal(new Set(tops).size, 1, String(tops))
+  })
+})
+
+await check('the size check says how far the model is from the real tank', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    for (const row of await page.$$eval('tbody tr', all => all.map(r => [...r.cells].map(c => c.textContent)))) {
+      const mm = Number(row[3].replace('−', '-').replace(' mm', ''))
+      assert.ok(Math.abs(mm - (row[2] - row[1]) * 1000) <= 1, row.join(' '))
+    }
+  })
+})
+
+await check('the tank can be saved as a picture', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#picture')])
+    assert.equal(download.suggestedFilename(), 'tiger-i.png')
+    const { statSync } = await import('node:fs')
+    assert.ok(statSync(await download.path()).size > 50000)
+  })
+})
+
+await check('without JavaScript the 3D pages say what is missing', async () => {
+  for (const path of ['shenmu/', 'tiger/']) {
+    await open(path, async page => {
+      const link = page.locator('noscript a, #noscript a, .nojs a').first()
+      assert.ok(await link.isVisible(), path)
+    }, { javaScriptEnabled: false })
+  }
+})
+
+await check('the shrine scene remembers the painted look', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    await page.click('#moreBtn')
+    await page.click('#fx')
+    await page.reload()
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    assert.equal(await page.getAttribute('#fx', 'aria-pressed'), 'false')
+  })
+})
+
+await check('the other page is fetched when its link is reached', async () => {
+  for (const [path, link] of [['', 'creative.html'], ['creative.html', './']]) {
+    await open(path, async page => {
+      assert.equal(await page.$('#next'), null)
+      await page.hover(`.top nav a[href="${link}"]`)
+      assert.equal(await page.getAttribute('#next', 'href'), link)
+    })
+  }
 })
 
 // --- end of checks ---
