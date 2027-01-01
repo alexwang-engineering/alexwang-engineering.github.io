@@ -291,6 +291,17 @@ await check('a link opens the shrine scene at a season and time', async () => {
   })
 })
 
+await check('the scene can be saved as a picture', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    await page.click('#moreBtn')
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#pic')])
+    assert.equal(download.suggestedFilename(), 'sacred-tree.png')
+    const { statSync } = await import('node:fs')
+    assert.ok(statSync(await download.path()).size > 100000, 'an empty picture is much smaller')
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

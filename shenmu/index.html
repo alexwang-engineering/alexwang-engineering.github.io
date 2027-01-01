@@ -115,6 +115,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
     <button type="button" class="pill" id="moreBtn" aria-expanded="false" aria-controls="more">更多</button>
     <div class="more" id="more" hidden>
+      <button type="button" class="pill" id="pic">保存图片</button>
       <button type="button" class="pill" id="link">复制这一刻的链接</button>
       <button type="button" class="pill lang">English</button>
       <span id="said" role="status"></span>
@@ -231,7 +232,9 @@ const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to ni
 "更多":"More",
 "复制这一刻的链接":"Copy a link to this moment",
 "链接已复制。":"Link copied.",
-"没能复制链接。":"Could not copy the link."
+"没能复制链接。":"Could not copy the link.",
+"保存图片":"Save a picture",
+"没能保存图片。":"Could not save the picture."
 };const words=[];
 const asked=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('shenmu-lang')}catch{}
 let en=asked?asked==='en':saved?saved==='en':!/^zh/i.test(navigator.language||'');
@@ -1032,6 +1035,9 @@ $('skip').addEventListener('click',()=>{if(intro)intro.u=1});
 $('goSound').addEventListener('click',()=>startIntro(true));$('goQuiet').addEventListener('click',()=>startIntro(false));
 
 /* ================= loop ================= */
+const draw=()=>{if(fxOn){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postScene,postCam)}else{R.setRenderTarget(null);R.render(S,cam)}};
+// Drawn and read in one go: the canvas is empty again after the browser has shown it.
+$('pic').addEventListener('click',()=>{draw();cv.toBlob(b=>{if(!b)return say('没能保存图片。');const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sacred-tree.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)},'image/png')});
 const clock=new THREE.Clock();
 function loop(){
   const raw=clock.getDelta(),dt=Math.min(raw,.05),time=clock.elapsedTime;
@@ -1053,7 +1059,7 @@ function loop(){
   if(intro){intro.u=Math.min(1,intro.u+raw/DUR*intro.speed);const e=intro.u<.5?2*intro.u*intro.u:1-Math.pow(-2*intro.u+2,2)/2;camPath.getPoint(e,cam.position);tgtPath.getPoint(e,vt);cam.lookAt(vt);if(intro.u>=1)endIntro()}
   else{if(fly){fly.u=Math.min(1,fly.u+Math.min(raw,.25)/fly.dur);const e=sm(fly.u);ctr.target.lerpVectors(fly.t0,fly.t1,e);cam.position.lerpVectors(fly.p0,fly.p1,e);if(fly.u>=1)fly=null}
     else if(focus){const a=animalAt();ctr.target.lerp(a.setY(a.y+.55),Math.min(1,dt*1.5))}ctr.update()}
-  if(fxOn){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postScene,postCam)}else{R.setRenderTarget(null);R.render(S,cam)}
+  draw();
   if(!intro&&!perf.done&&$('dock').classList.contains('show')){perf.n++;perf.sum+=raw;if(perf.n===120){const avg=perf.sum/120;if(avg>.034&&PR>1){PR=1;size();perf={n:0,sum:0,done:false}}else{if(avg>.034&&fxOn){fxOn=false;$('fx').setAttribute('aria-pressed','false')}perf.done=true}}}
   requestAnimationFrame(loop)}
 {const q=new URLSearchParams(location.search),n=k=>/^[0-3]$/.test(q.get(k))?+q.get(k):0;sCur=sTar=n('season');tCur=tTar=n('time')}
