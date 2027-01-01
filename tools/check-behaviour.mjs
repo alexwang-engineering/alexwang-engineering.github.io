@@ -227,6 +227,17 @@ await check('both 3D pages lead back to the place they were opened from', async 
   }
 })
 
+await check('the 3D pages do not wait for fonts from elsewhere', async () => {
+  for (const path of ['shenmu/', 'tiger/']) {
+    const context = await browser.newContext()
+    await context.route(/fonts\.googleapis/, () => {})   // never answers
+    const page = await context.newPage()
+    await page.goto(base + path, { waitUntil: 'commit' })
+    await page.waitForFunction(() => document.querySelector('h1')?.getBoundingClientRect().height > 0 && performance.getEntriesByName('first-contentful-paint').length, null, { timeout: 15000 })
+    await context.close()
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
