@@ -218,6 +218,7 @@ function showStats() {
 
 async function showLod(i) {
   state.lod = i;
+  $('retry').hidden = true;
   for (const b of document.querySelectorAll('[data-lod]')) b.setAttribute('aria-pressed', String(Number(b.dataset.lod) === i));
   try {
     const info = await loadLod(i);
@@ -228,13 +229,17 @@ async function showLod(i) {
     showStats();
     setStatus('');
   } catch (err) {
-    setStatus(`Could not load ${MODELS[i].name}. Reload the page to try again.`);
+    if (state.lod !== i) return;
+    setStatus(`Could not load ${MODELS[i].name}.`);
+    $('retry').hidden = false;
     console.error(err);
   }
 }
 
 // ----------------------------------------------------------------------------- controls
 for (const b of document.querySelectorAll('[data-lod]')) b.addEventListener('click', () => showLod(Number(b.dataset.lod)));
+
+$('retry').addEventListener('click', () => showLod(state.lod));
 
 $('wire').addEventListener('change', (e) => {
   state.wire = e.target.checked;
@@ -250,7 +255,8 @@ $('collision').addEventListener('change', async (e) => {
     $('collision-note').textContent = state.collision ? `${c.pieces} convex pieces, ${c.tris} triangles` : '';
     applyPose();
   } catch (err) {
-    $('collision-note').textContent = 'Could not load the collision file.';
+    e.target.checked = state.collision = false;   // ticking it again tries again
+    $('collision-note').textContent = 'Could not load the collision file. Tick the box to try again.';
   }
 });
 

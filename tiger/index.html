@@ -98,6 +98,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
   background: var(--panel); color: var(--ink); border: 1px solid var(--line);
   padding: 0.5rem 0.9rem; border-radius: 4px; font-variant-numeric: tabular-nums;
 }
+#retry { position: absolute; left: 50%; top: calc(50% + 2.2rem); transform: translateX(-50%); background: var(--panel); }
 #hint {
   position: absolute; left: 1rem; bottom: 0.75rem; right: 1rem;
   color: var(--muted); font-size: 0.82rem; pointer-events: none;
@@ -163,7 +164,8 @@ a { color: var(--accent); }
 
 <main id="stage">
   <canvas id="view" role="img" aria-label="3D view of the Tiger I model"></canvas>
-  <div id="status" role="status">Loading Tiger_I.glb…</div>
+  <div id="status" role="status">Loading the model…</div>
+  <button type="button" id="retry" hidden>Try again</button>
   <div id="hint">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Ground squares are 1 m.</div>
 </main>
 

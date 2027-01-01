@@ -128,6 +128,23 @@ await check('the tank can be looked at from every side without a mouse', async (
   })
 })
 
+await check('a tank model that did not load can be tried again', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    await page.route('**/*.glb', route => route.abort())
+    await page.click('[data-lod="2"]')
+    await page.waitForFunction(() => document.getElementById('status').textContent === 'Could not load Tiger_I_LOD2.glb.')
+    await page.click('#collision')
+    await page.waitForFunction(() => document.getElementById('collision-note').textContent.startsWith('Could not load'))
+    assert.equal(await page.isChecked('#collision'), false)
+    await page.unroute('**/*.glb')
+    await page.click('#retry')
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    assert.equal(await page.textContent('#s-file'), 'Tiger_I_LOD2.glb')
+    assert.ok(await page.isHidden('#retry'))
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
