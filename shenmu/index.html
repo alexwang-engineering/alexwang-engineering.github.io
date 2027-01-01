@@ -88,6 +88,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 .btn.main{background:var(--paper);color:#1c1a17;border-color:transparent;font-weight:700}
 .btn.plain{background:none;border-color:transparent;min-height:36px;padding:0 22px;text-decoration:underline;text-underline-offset:4px}
 :lang(en) .times button{width:auto;padding:0 9px;font-size:14px}:lang(en) .ticks button{font-size:14px}:lang(en) .title p{letter-spacing:.08em}
+[hidden]{display:none!important}
 .btn:disabled{opacity:.45;cursor:wait}
 #msg{font-size:13px;color:rgba(243,237,226,.6);margin-top:14px}
 @media(max-width:600px){.veil{flex-direction:column;gap:18px;text-align:center}.veil h2{writing-mode:horizontal-tb}.veil .go{align-items:center}}
@@ -137,7 +138,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
         <button type="button" class="btn" id="goQuiet" disabled>安静进入</button>
         <button type="button" class="btn plain lang">English</button>
       </div>
-      <div id="msg">正在种下神木…</div>
+      <button type="button" class="btn" id="again" hidden>再试一次</button>
+      <div id="msg" role="status">正在种下神木…</div>
     </div>
   </div>
 </div>
@@ -183,7 +185,7 @@ const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to ni
 "3D 库没有加载成功，请刷新页面再试":"The 3D library did not load. Please reload the page.",
 "这台设备的浏览器暂不支持 WebGL":"This browser cannot show 3D graphics (WebGL).",
 "正在雕刻模型":"Carving the models",
-"模型没有加载成功，请刷新页面再试":"The models did not load. Please reload the page.",
+"模型没有加载成功。":"The models did not load.",
 "春":"Spring",
 "夏":"Summer",
 "秋":"Autumn",
@@ -214,7 +216,8 @@ const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to ni
 "神木还绿着，雪压在枝头。":"The tree is still green under the snow.",
 "雪地被夕阳染成淡粉色。":"The sunset turns the snow pale pink.",
 "灯笼照着雪，听得见落雪的声音。":"Lantern light on snow; you can hear it falling.",
-"回到 Alex Wang 的页面":"Back to Alex Wang's page"
+"回到 Alex Wang 的页面":"Back to Alex Wang's page",
+"再试一次":"Try again"
 };const words=[];
 const asked=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('shenmu-lang')}catch{}
 let en=asked?asked==='en':saved?saved==='en':!/^zh/i.test(navigator.language||'');
@@ -224,6 +227,7 @@ const collect=root=>{for(const e of root.querySelectorAll('*')){for(const a of [
 const speak=()=>{document.documentElement.lang=en?'en':'zh-CN';document.title=tr('神木 · 四季与晨昏');words.forEach(w=>w());document.querySelectorAll('.lang').forEach(b=>{b.textContent=en?'中文':'English';b.lang=en?'zh-CN':'en'})};
 let redraw=()=>{};
 document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{en=!en;try{localStorage.setItem('shenmu-lang',en?'en':'zh')}catch{}speak();redraw()}));
+$('again').addEventListener('click',()=>location.reload());
 collect(document.body);speak();
 const msg=$('msg');msg.textContent=tr('正在种下神木…');
 if(!window.THREE){msg.textContent=tr('3D 库没有加载成功，请刷新页面再试');}else{
@@ -370,8 +374,10 @@ function snowOn(mesh){if(mesh.parent)mesh.parent.remove(mesh);return mesh}
 const GLB={};let META={};
 {const names=['tree','rabbit','cat','fox','robin','komainu_a','komainu_un','koi_kohaku','koi_yamabuki','koi_sanke','lantern','yukimi','rocks'];let done=0;const tick=()=>{done++;msg.textContent=tr('正在雕刻模型')+' '+done+' / '+(names.length+1)};
  const loader=new THREE.GLTFLoader();
- const load=n=>new Promise((res,rej)=>loader.load('models/'+n+'.json',g=>{const parts={};g.scene.traverse(o=>{if(o.isMesh)parts[o.name]=o.geometry});GLB[n]=parts;tick();res()},undefined,rej));
- try{await Promise.all([...names.map(load),fetch('models/meta.json').then(r=>r.json()).then(j=>{META=j;tick()})])}catch(e){msg.textContent=tr('模型没有加载成功，请刷新页面再试');throw e}}
+ const once=n=>new Promise((res,rej)=>loader.load('models/'+n+'.json',g=>{const parts={};g.scene.traverse(o=>{if(o.isMesh)parts[o.name]=o.geometry});GLB[n]=parts;tick();res()},undefined,rej));
+ // One dropped connection should not cost the visit: every file is asked for a second time.
+ const load=n=>once(n).catch(()=>once(n));const meta=()=>fetch('models/meta.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+ try{await Promise.all([...names.map(load),meta().catch(meta).then(j=>{META=j;tick()})])}catch(e){msg.textContent=tr('模型没有加载成功。');$('again').hidden=false;throw e}}
 const vc=(mul=1,o={})=>enhance(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,color:new THREE.Color(mul,mul,mul)}),o);
 const inkCache={};const inkX=t=>inkCache[t]||(inkCache[t]=(()=>{const m=new THREE.MeshBasicMaterial({color:0x2a2018,side:THREE.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*'+t.toFixed(4)+';')};m.customProgramCacheKey=()=>'ink'+t;return m})());
 function MM(geo,mat,par,p,sc,r,ink=.01){const o=new THREE.Mesh(geo,mat);if(p)o.position.set(p[0],p[1],p[2]);if(sc)o.scale.set(sc[0],sc[1],sc[2]);if(r)o.rotation.set(r[0],r[1],r[2]);o.castShadow=true;o.receiveShadow=true;par.add(o);

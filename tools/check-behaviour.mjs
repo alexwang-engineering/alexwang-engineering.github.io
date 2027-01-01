@@ -238,6 +238,19 @@ await check('the 3D pages do not wait for fonts from elsewhere', async () => {
   }
 })
 
+await check('the shrine scene asks twice for a model and then offers to try again', async () => {
+  await open('shenmu/?lang=en', async page => {
+    let asked = 0
+    await page.route('**/fox.json', route => { asked++; return asked === 1 ? route.abort() : route.continue() })
+    await page.reload()
+    await page.waitForFunction(() => !document.getElementById('goQuiet').disabled, null, { timeout: 90000 })
+    assert.equal(asked, 2)
+    await page.route('**/cat.json', route => route.abort())
+    await page.reload()
+    await page.waitForFunction(() => !document.getElementById('again').hidden, null, { timeout: 90000 })
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
