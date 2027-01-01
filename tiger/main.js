@@ -292,6 +292,18 @@ for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('cl
   dirty = true;
 });
 
+$('picture').addEventListener('click', () => {
+  renderer.render(scene, camera);   // drawn and read in one go: the canvas is empty after the browser has shown it
+  canvas.toBlob((blob) => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'tiger-i.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  }, 'image/png');
+});
+
 $('reset').addEventListener('click', () => {
   for (const [id, v] of [['yaw', 0], ['elev', 0], ['speed', 0]]) { $(id).value = v; $(id).dispatchEvent(new Event('input')); }
   controls.autoRotate = $('turn').checked = false;

@@ -378,6 +378,16 @@ await check('the size check says how far the model is from the real tank', async
   })
 })
 
+await check('the tank can be saved as a picture', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#picture')])
+    assert.equal(download.suggestedFilename(), 'tiger-i.png')
+    const { statSync } = await import('node:fs')
+    assert.ok(statSync(await download.path()).size > 50000)
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
