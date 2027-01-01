@@ -57,6 +57,7 @@ button{font:inherit;color:inherit}
 .pill[aria-pressed=true]{background:rgba(243,237,226,.9);color:#1c1a17;border-color:transparent}
 .pill:hover{background:rgba(255,255,255,.14)}.pill[aria-pressed=true]:hover{background:#fff}
 button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;padding-top:2px}#said{font-size:13px;color:var(--soft)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:4px}
 .track{position:relative}
 #sl{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
@@ -112,7 +113,12 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <button type="button" class="pill" id="auto" aria-pressed="false">四季流转</button>
     <button type="button" class="pill" id="snd" aria-pressed="false">声音</button>
     <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
-    <button type="button" class="pill lang">English</button>
+    <button type="button" class="pill" id="moreBtn" aria-expanded="false" aria-controls="more">更多</button>
+    <div class="more" id="more" hidden>
+      <button type="button" class="pill" id="link">复制这一刻的链接</button>
+      <button type="button" class="pill lang">English</button>
+      <span id="said" role="status"></span>
+    </div>
   </div>
   <div class="row2">
     <div>
@@ -221,7 +227,11 @@ const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to ni
 "灯笼照着雪，听得见落雪的声音。":"Lantern light on snow; you can hear it falling.",
 "回到 Alex Wang 的页面":"Back to Alex Wang's page",
 "再试一次":"Try again",
-"跳过飞行":"Skip the flight"
+"跳过飞行":"Skip the flight",
+"更多":"More",
+"复制这一刻的链接":"Copy a link to this moment",
+"链接已复制。":"Link copied.",
+"没能复制链接。":"Could not copy the link."
 };const words=[];
 const asked=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('shenmu-lang')}catch{}
 let en=asked?asked==='en':saved?saved==='en':!/^zh/i.test(navigator.language||'');
@@ -972,6 +982,12 @@ $('fx').addEventListener('click',e=>{fxOn=!fxOn;e.currentTarget.setAttribute('ar
 $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;AU.on=!AU.on;if(AU.ctx.state==='suspended')AU.ctx.resume();AU.master.gain.setTargetAtTime(AU.on?.9:0,AU.ctx.currentTime,.4);e.currentTarget.setAttribute('aria-pressed',AU.on)});
 // No birdsong from a tab nobody is looking at.
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()});
+$('moreBtn').addEventListener('click',e=>{const m=$('more');m.hidden=!m.hidden;e.currentTarget.setAttribute('aria-expanded',!m.hidden)});
+let saidT=0;const say=zh=>{$('said').textContent=tr(zh);clearTimeout(saidT);saidT=setTimeout(()=>$('said').textContent='',4000)};
+// ?season=2&time=3 opens the scene at that moment.
+const moment=()=>{const u=new URL(location.pathname,location.href);u.searchParams.set('season',Math.round(wrap4(sTar))%4);u.searchParams.set('time',Math.round(wrap4(tTar))%4);return u.href};
+if(!navigator.clipboard)$('link').hidden=true;
+$('link').addEventListener('click',()=>navigator.clipboard.writeText(moment()).then(()=>say('链接已复制。'),()=>say('没能复制链接。')));
 const HOME={t:V(0,7.6,-1),p:V(21,12.5,39)};
 function flyTo(t,p,dur=1.8){fly={t0:ctr.target.clone(),p0:cam.position.clone(),t1:t,p1:p,u:0,dur};ctr.autoRotate=false}
 look.addEventListener('click',()=>{focus=!focus;
@@ -1040,6 +1056,7 @@ function loop(){
   if(fxOn){R.setRenderTarget(rt);R.render(S,cam);R.setRenderTarget(null);R.render(postScene,postCam)}else{R.setRenderTarget(null);R.render(S,cam)}
   if(!intro&&!perf.done&&$('dock').classList.contains('show')){perf.n++;perf.sum+=raw;if(perf.n===120){const avg=perf.sum/120;if(avg>.034&&PR>1){PR=1;size();perf={n:0,sum:0,done:false}}else{if(avg>.034&&fxOn){fxOn=false;$('fx').setAttribute('aria-pressed','false')}perf.done=true}}}
   requestAnimationFrame(loop)}
+{const q=new URLSearchParams(location.search),n=k=>/^[0-3]$/.test(q.get(k))?+q.get(k):0;sCur=sTar=n('season');tCur=tTar=n('time')}
 apply();
 msg.textContent='';$('goSound').disabled=false;$('goQuiet').disabled=false;$('goSound').focus();
 loop();
