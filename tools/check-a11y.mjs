@@ -1,5 +1,6 @@
 // Opens every page in Chromium at a phone and a desktop width and runs axe.
-// Fails on any WCAG 2.x A/AA finding, on Label in Name (WCAG 2.5.3, which
+// Fails on any WCAG 2.x A/AA finding, on a link or button whose text is the
+// same colour as its fill, on Label in Name (WCAG 2.5.3, which
 // axe ships as experimental and leaves off), and on content outside
 // landmarks or a page with no <main>.
 //
@@ -53,7 +54,14 @@ for (const width of [390, 1280]) {
         runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'] },
         rules: { 'label-content-name-mismatch': { enabled: true }, region: { enabled: true }, 'landmark-one-main': { enabled: true } },
       })
-      return result.violations.map(v => `${v.id} (${v.impact}): ${v.help}\n      ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join('\n      ')}`)
+      const found = result.violations.map(v => `${v.id} (${v.impact}): ${v.help}\n      ${v.nodes.slice(0, 3).map(n => n.target.join(' ')).join('\n      ')}`)
+      // axe can leave a control whose text is painted in its own fill colour as "needs review"; treat that as a failure.
+      const hidden = [...document.querySelectorAll('a, button')].filter(e => {
+        const c = getComputedStyle(e)
+        return e.textContent.trim() && e.getClientRects().length && c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.color === c.backgroundColor
+      }).map(e => e.textContent.trim().slice(0, 40))
+      if (hidden.length) found.push(`text-same-as-fill (serious): text is the same colour as its button\n      ${hidden.slice(0, 3).join('\n      ')}`)
+      return found
     })
     if (violations.length) {
       failures += violations.length
