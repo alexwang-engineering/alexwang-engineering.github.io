@@ -37,6 +37,15 @@ await check('no page is wider than a 320 px phone', async () => {
   }
 })
 
+await check('a button is tall enough for its text', async () => {
+  for (const path of ['', 'creative.html', '404.html']) {
+    await open(path, async page => {
+      const cut = await page.$$eval('.btn', all => all.filter(b => b.scrollHeight > b.clientHeight + 1).map(b => b.textContent))
+      assert.deepEqual(cut, [], path)
+    }, phone)
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
