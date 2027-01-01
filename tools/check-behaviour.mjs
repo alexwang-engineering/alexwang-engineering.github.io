@@ -302,6 +302,62 @@ await check('the scene can be saved as a picture', async () => {
   })
 })
 
+await check('the CV can be reached from the start and from the contact section', async () => {
+  await open('', async page => {
+    for (const place of ['.hero .cta', '#contact']) assert.equal(await page.getAttribute(`${place} a[href$=".pdf"]`, 'href'), 'cv/Alex_Wang_CV.pdf', place)
+    const response = await page.request.get(`${base}cv/Alex_Wang_CV.pdf`)
+    assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-')
+  })
+})
+
+await check('the bottom of a page leads back to the top', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      await page.click('footer a[href="#top"]')
+      await page.waitForFunction(() => scrollY === 0)
+    })
+  }
+})
+
+await check('the header on a phone reaches every section and the Outside study page', async () => {
+  await open('', async page => {
+    await page.evaluate(() => document.getElementById('contact').scrollIntoView())
+    await page.waitForFunction(() => document.querySelector('.top nav a[aria-current]')?.textContent === 'Contact')
+    const box = await page.locator('.top nav a[aria-current]').boundingBox()
+    assert.ok(box.x >= 0 && box.x + box.width <= 320, JSON.stringify(box))
+    await page.click('.top nav a[href="creative.html"]')
+    await page.waitForURL(/creative/)
+  }, phone)
+})
+
+await check('the programme on a phone marks what is happening now', async () => {
+  for (const [date, now] of [['2027-01-15', ['MSc Engineering with Management Now']], ['2028-03-01', []]]) {
+    const context = await browser.newContext(phone)
+    const page = await context.newPage()
+    await page.clock.setFixedTime(new Date(`${date}T12:00:00Z`))
+    await page.goto(base)
+    assert.deepEqual(await page.$$eval('.proglist li:has(em) b', all => all.map(b => b.textContent)), now)
+    await context.close()
+  }
+})
+
+await check('a mistyped address gets a link to what it names', async () => {
+  for (const [path, href] of [['projects/Tonight.html', '/creative.html#tonight'], ['cv.pdf', '/cv/Alex_Wang_CV.pdf'], ['nothing-here', null]]) {
+    await open(path, async page => {
+      assert.equal(await page.isVisible('#guess'), href !== null, path)
+      if (href) assert.equal(await page.getAttribute('#guess a', 'href'), href)
+    })
+  }
+})
+
+await check('high contrast still shows which look is chosen', async () => {
+  await open('creative.html', async page => {
+    await page.emulateMedia({ forcedColors: 'active' })
+    const colour = selector => page.$eval(selector, e => getComputedStyle(e).backgroundColor)
+    assert.notEqual(await colour('.tabs [aria-pressed=true]'), await colour('.tabs [aria-pressed=false]'))
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

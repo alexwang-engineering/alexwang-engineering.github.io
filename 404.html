@@ -19,6 +19,7 @@ main::before{content:"";position:absolute;right:-10%;top:-40%;width:70%;height:1
 .code{color:#9b9a93;font-size:15px;letter-spacing:.08em}
 h1{font-weight:500;font-size:clamp(44px,8vw,112px);line-height:.98;letter-spacing:-.055em;margin:10px 0 24px}
 p.say{color:#cfcdc6;max-width:34em}
+.guess{margin-top:14px}.guess a{color:#dcc9a3;text-underline-offset:4px}
 nav ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;position:relative}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;line-height:1.3;border:1px solid #3a3a40;border-radius:10px;text-decoration:none;font-size:14.5px;font-weight:500;background:#131315;transition:border-color .2s,color .2s}
 .btn:hover{border-color:#dcc9a3;color:#dcc9a3}.btn.main{background:#ecebe6;color:#0b0b0c;border-color:#ecebe6}.btn.main:hover{background:#dcc9a3;border-color:#dcc9a3;color:#0b0b0c}
@@ -31,6 +32,7 @@ nav ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;position:relative}
 <p class="code">404</p>
 <h1>This page isn't here.</h1>
 <p class="say">The link may be old or mistyped. Everything on this site starts from the main page; my apps and their code are linked below.</p>
+<p class="say guess" id="guess" hidden></p>
 <nav aria-label="Where to go"><ul>
 <li><a class="btn main" href="/">Main page</a></li>
 <li><a class="btn" href="/#projects">Things I've built</a></li>
@@ -38,5 +40,10 @@ nav ul{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px;position:relative}
 <li><a class="btn" href="https://github.com/alexwang-engineering">GitHub</a></li>
 </ul></nav>
 </main>
+<script>(function(){ // An address that contains the name of something on this site gets a link to it.
+var known=[['tonight','creative.html#tonight','Tonight'],['nebula','creative.html#nebula','Nebula music player'],['music','creative.html#nebula','Nebula music player'],['sofa','creative.html#sofa-remote','YT Sofa Remote'],['shenmu','shenmu/','The Sacred Tree'],['tree','shenmu/','The Sacred Tree'],['tiger','tiger/','Tiger I viewer'],['tank','tiger/','Tiger I viewer'],['notch','#notchscript','NotchScript'],['lecture','#lecture','Lecture Notes'],['calorie','#calorie','Calorie Snap'],['radar','#toolradar','ToolRadar'],['dashboard','#pcd','Project Controls Dashboard'],['controls','#pcd','Project Controls Dashboard'],['cv','cv/Alex_Wang_CV.pdf','my CV (PDF)'],['resume','cv/Alex_Wang_CV.pdf','my CV (PDF)'],['contact','#contact','the contact section'],['creative','creative.html','Outside study'],['about','','the main page']];
+var path=decodeURI(location.pathname).toLowerCase(),hit=known.filter(function(k){return path.indexOf(k[0])>=0})[0];if(!hit)return;
+var p=document.getElementById('guess'),a=document.createElement('a');a.href='/'+hit[1];a.textContent=hit[2];p.append('Were you looking for ',a,'?');p.hidden=false;})();
+</script>
 </body>
 </html>

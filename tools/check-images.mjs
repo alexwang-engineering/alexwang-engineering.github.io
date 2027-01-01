@@ -38,5 +38,24 @@ for (const mode of ['galaxy', 'aurora', 'planet', 'flow', 'vinyl']) {
     }
   }
 }
-console.log(`${checked} image references checked, ${missing} missing`)
+// The size written in the page must be the size of the JPEG, or the text jumps while it loads.
+const jpegSize = file => {
+  const b = readFileSync(file)
+  for (let i = 2; i < b.length;) {
+    if (b[i + 1] >= 0xc0 && b[i + 1] <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(b[i + 1])) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]
+    i += 2 + b.readUInt16BE(i + 2)
+  }
+}
+for (const page of pages) {
+  for (const [tag, src] of readFileSync(page, 'utf8').matchAll(/<img\b[^>]*?\ssrc="([^"]+\.jpg)"[^>]*>/g)) {
+    const size = jpegSize(join(dirname(page), src))
+    const written = ['width', 'height'].map(name => Number(tag.match(new RegExp(`\\s${name}="(\\d+)"`))?.[1]))
+    checked++
+    if (String(size) !== String(written)) {
+      console.error(`${page}: ${src} is ${size.join(' x ')}, the page says ${written.join(' x ')}`)
+      missing++
+    }
+  }
+}
+console.log(`${checked} image references checked, ${missing} wrong`)
 process.exit(missing ? 1 : 0)

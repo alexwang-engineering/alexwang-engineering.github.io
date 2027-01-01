@@ -23,7 +23,8 @@ export const server = createServer(async (req, res) => {
     const body = await readFile(file)
     res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body)
   } catch {
-    res.writeHead(404).end()
+    // As on GitHub Pages: an unknown address shows 404.html.
+    res.writeHead(404, { 'content-type': TYPES['.html'] }).end(await readFile(join(ROOT, '404.html')))
   }
 })
 await new Promise(ok => server.listen(0, '127.0.0.1', ok))
