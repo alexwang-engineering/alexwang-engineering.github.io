@@ -408,6 +408,16 @@ await check('the shrine scene remembers the painted look', async () => {
   })
 })
 
+await check('the other page is fetched when its link is reached', async () => {
+  for (const [path, link] of [['', 'creative.html'], ['creative.html', './']]) {
+    await open(path, async page => {
+      assert.equal(await page.$('#next'), null)
+      await page.hover(`.top nav a[href="${link}"]`)
+      assert.equal(await page.getAttribute('#next', 'href'), link)
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()

@@ -154,5 +154,9 @@ addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();})(
 var b=document.getElementById('copy'),out=document.getElementById('copied');if(!navigator.clipboard)return;b.hidden=false;
 b.addEventListener('click',function(){navigator.clipboard.writeText('Alex_wang2005@outlook.com').then(function(){out.textContent='Copied.'},function(){out.textContent='Could not copy. Please select the address above.'})});})();
 </script>
+<script>(function(){ // Fetch the other page when the pointer or a finger reaches its link.
+[].forEach.call(document.querySelectorAll('a[href^="creative.html"]'),function(a){['pointerenter','focus'].forEach(function(e){a.addEventListener(e,function(){
+if(document.getElementById('next'))return;var l=document.createElement('link');l.id='next';l.rel='prefetch';l.href='creative.html';document.head.append(l)},{passive:true})})});})();
+</script>
 </body>
 </html>
