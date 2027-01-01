@@ -12,29 +12,31 @@ Every visitor sees the site for the first time, so each part says plainly what
 it is, and everything shown is real: real roles, real coursework, and real
 screenshots of software I have built.
 
-![The first screen: "Alex Wang", with "Jinglong (Alex) Wang" and a Download CV (PDF) link under the name, then "I've seen HS2 from both the site and the commercial side. Now I'm studying Engineering with Management at King's College London.", with LinkedIn, email, GitHub and Outside study buttons](docs/readme/first-screen.jpg)
+![The first screen: "From HS2 site work to project controls.", the introduction, the fact list and a Download CV button, with my programme from the Lancaster BEng to a 2027 graduate role as five tiles along the bottom](docs/readme/first-screen.jpg)
 
-*All pictures on this page are screenshots of the live site at 1440 × 900.*
+*All pictures on this page are screenshots of this repository's pages at 1440 × 900.*
 
 ## The main page
 
 ### Who I am and where I am going
 
-Under the name, my full name and a link to download my CV as a PDF
-([`cv/Alex_Wang_CV.pdf`](cv/Alex_Wang_CV.pdf)). Under the introduction, a short fact list (based in, studying, site
-experience, status) and a timeline of my programme so far: the degree at
+The first screen says where I come from and where I am going, with my full
+name, the CV as a PDF ([`cv/Alex_Wang_CV.pdf`](cv/Alex_Wang_CV.pdf)) in the
+header, a short fact list, and my programme as five tiles: the degree at
 Lancaster, the two HS2 placements, the MSc at King's and the graduate role I am
-working towards.
-
-![The introduction with the fact list, and "My programme so far": a timeline from the Lancaster BEng through two HS2 placements to the King's MSc and a 2027 graduate role](docs/readme/hero-and-programme.jpg)
+working towards. The headline and tiles rise in when the page opens.
 
 ### How I work on a project
 
-Six things a project needs, each matched with something I have actually done
-and where: planning the work, tracking progress, measuring and controlling cost,
-managing risk and safety, leading a team, and setting requirements.
+Nine pieces of evidence, each something I have actually done and where:
+planning the work, tracking progress, controlling cost, managing risk and
+safety, leading a team, setting requirements, checking work against the
+contract, briefing the workforce and building controls tools. A recruiter picks
+the role they are hiring for (project management, project controls,
+commercial / QS or site engineering); the evidence that fits comes forward and a
+bar shows how much of it fits.
 
-![How I work on a project: plan the work, track progress, measure and control cost, manage risk and safety, lead and coordinate a team, set requirements and measures, each with the evidence and where it came from](docs/readme/how-i-work.jpg)
+![How I work on a project with "Project controls" picked: five of the nine pieces of evidence come forward and the bar reads "5 of 9 pieces of evidence fit project controls"](docs/readme/how-i-work.jpg)
 
 ### Site experience and King's
 
@@ -46,13 +48,16 @@ estates maintenance.
 
 ![At King's: why I chose Engineering with Management, the ReLoop UK group proposal, the storage and order subsystem coursework and the individual project](docs/readme/at-kings.jpg)
 
-### Things I've built
+### Software I've built
 
-Each project has a short explanation, a real screenshot and links to try it
-and to read the code. The Project Controls Dashboard comes first because it
-grew out of my HS2 placements.
+Each project is a full-width band in a colour taken from its own screenshot,
+with a short explanation, the real screenshot and links to try it and to read
+the code. The screenshots drift slightly as the page scrolls. The Project
+Controls Dashboard comes first because it grew out of my HS2 placements.
 
 ![Project Controls Dashboard: the weekly position page with an Amber delivery-confidence rating and the evidence panel](docs/readme/project-controls-dashboard.jpg)
+
+![Project M: a tag-based school learning platform, shown with the repository's synthetic demo data](docs/readme/project-m.jpg)
 
 ![Lecture Notes: a Mac app that records a lecture and turns it into notes sorted slide by slide](docs/readme/project-lecture-notes.jpg)
 
@@ -62,14 +67,14 @@ grew out of my HS2 placements.
 
 ![ToolRadar: the radar of developer tools by category and the ranked list](docs/readme/project-toolradar.jpg)
 
-Below the projects, a line points to the Nebula music player on the Outside
-study page. The page ends with my Lancaster degree and how to contact me.
+Below the projects, a line points to the Nebula music player and the Tonight
+video player on the Outside study page. The page ends with my Lancaster degree and how to contact me.
 A mistyped link shows a 404 page in the same style with links back in.
 
 ## Outside study
 
 A second page, [`creative.html`](https://alexwang-engineering.github.io/creative.html),
-holds things I make for fun, outside my degree.
+holds things I make for fun, outside my degree, each in its own colour band.
 
 ![Outside study: "Things I make for fun. None of this is coursework."](docs/readme/creative-first-screen.jpg)
 
@@ -90,13 +95,14 @@ The Sacred Tree and the Tiger I viewer are real 3D pages in this repository
 
 <img src="docs/readme/phone.jpg" width="300" alt="The first screen on a phone: the name, the introduction and the buttons in one column">
 
-On a phone the layout becomes one column.
+On a phone the layout becomes one column and the section links scroll
+sideways under the name.
 
 ## How it works
 
 - Two static pages, `index.html` and `creative.html`, with no build step.
-- The Geist font is served from this repository (`fonts/`), so the two main
-  pages load no third-party fonts. The two 3D pages use Google Fonts for their
+- The Bricolage Grotesque and Figtree fonts are served from this repository
+  (`fonts/`), so the two main pages load no third-party fonts. The two 3D pages use Google Fonts for their
   titles.
 - The 3D pages bundle their own copy of three.js (`shenmu/vendor/`,
   `tiger/vendor/`) instead of loading it from a CDN.
@@ -109,6 +115,8 @@ On a phone the layout becomes one column.
   again; sharper screens and desktops still get the full-size file.
 - Each content page has share-card tags (title, description and a screenshot), and
   `sitemap.xml` lists the site's pages and the apps served under this address.
+- Motion is switched off for visitors who ask their system for reduced motion.
 - On every push to `main`, GitHub Actions validates the HTML, checks that every
-  image a page points at exists (`tools/check-images.mjs`), and then deploys
-  the site to GitHub Pages.
+  image a page points at exists (`tools/check-images.mjs`), runs an
+  accessibility check at phone and desktop widths (`tools/check-a11y.mjs`), and
+  then deploys the site to GitHub Pages.
