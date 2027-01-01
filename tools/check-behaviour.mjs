@@ -72,8 +72,8 @@ await check('the header marks the section on screen', async () => {
     assert.deepEqual(await current(), [])
     for (const [id, label] of [['approach', 'How I work'], ['projects', 'Projects'], ['contact', 'Contact'], ['experience', 'Experience']]) {
       await page.evaluate(id => document.getElementById(id).scrollIntoView(), id)
-      await page.waitForTimeout(100)
-      assert.deepEqual(await current(), [label])
+      await page.waitForFunction(label => document.querySelector('.top nav a[aria-current]')?.textContent === label, label)
+      assert.equal((await current()).length, 1)
     }
   })
 })
@@ -181,6 +181,13 @@ await check('the full-size link follows the chosen look of Nebula', async () => 
   await open('creative.html', async page => {
     await page.click('[data-img=vinyl]')
     assert.ok((await page.getAttribute('#neb-full', 'href')).endsWith('img/nebula-vinyl.jpg'))
+  })
+})
+
+await check('a look of Nebula is fetched before its button is pressed', async () => {
+  await open('creative.html', async page => {
+    const [response] = await Promise.all([page.waitForResponse(/nebula-flow.*webp/), page.hover('[data-img=flow]')])
+    assert.ok(response.ok())
   })
 })
 
