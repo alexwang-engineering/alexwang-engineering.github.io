@@ -168,6 +168,15 @@ await check('the tank turns by itself only when asked', async () => {
   })
 })
 
+await check('every screenshot opens in full size', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      const [pictures, links] = await page.evaluate(() => [[...document.querySelectorAll('figure img')].map(i => i.getAttribute('src')), [...document.querySelectorAll('.full a')].map(a => a.getAttribute('href'))])
+      if (links.length) assert.deepEqual(links, pictures)
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
