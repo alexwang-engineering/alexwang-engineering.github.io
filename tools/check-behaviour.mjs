@@ -110,6 +110,24 @@ await check('a phone starts with the smaller tank model', async () => {
   }, phone)
 })
 
+await check('the tank can be looked at from every side without a mouse', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    const camera = () => page.evaluate(() => { const v = window.__viewer; const d = v.camera.position.clone().sub(v.controls.target); return [d.x, d.y, d.z, d.length()] })
+    for (const [view, axis, sign] of [['front', 2, 1], ['side', 0, 1], ['back', 2, -1], ['top', 1, 1]]) {
+      await page.focus(`[data-view=${view}]`)
+      await page.keyboard.press('Enter')
+      await page.waitForTimeout(600)
+      const at = await camera()
+      assert.ok(at[axis] * sign > 0.95 * at[3], `${view}: ${at}`)
+    }
+    const before = (await camera())[3]
+    await page.click('[data-zoom="0.8"]')
+    await page.waitForTimeout(300)
+    assert.ok((await camera())[3] < before * 0.9)
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

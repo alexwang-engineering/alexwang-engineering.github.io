@@ -268,6 +268,20 @@ bindRange('yaw', 'yaw', 'yaw-out', '°');
 bindRange('elev', 'elev', 'elev-out', '°');
 bindRange('speed', 'speed', 'speed-out', ' km/h');
 
+// The same looks as dragging and scrolling, for the keyboard. The tank faces +Z.
+const VIEWS = { front: [0, 0.12, 1], side: [1, 0.12, 0], back: [0, 0.12, -1], top: [0, 1, 0.001] };
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => {
+  const distance = camera.position.distanceTo(controls.target);
+  camera.position.copy(controls.target.copy(HOME.target)).addScaledVector(new THREE.Vector3(...VIEWS[b.dataset.view]).normalize(), distance);
+  controls.update();
+  dirty = true;
+});
+for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => {
+  camera.position.sub(controls.target).multiplyScalar(Number(b.dataset.zoom)).add(controls.target);
+  controls.update();   // keeps the distance inside its limits
+  dirty = true;
+});
+
 $('reset').addEventListener('click', () => {
   for (const [id, v] of [['yaw', 0], ['elev', 0], ['speed', 0]]) { $(id).value = v; $(id).dispatchEvent(new Event('input')); }
   camera.position.copy(HOME.pos);
