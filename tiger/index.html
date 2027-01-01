@@ -99,6 +99,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
   background: var(--panel); color: var(--ink); border: 1px solid var(--line);
   padding: 0.5rem 0.9rem; border-radius: 4px; font-variant-numeric: tabular-nums;
 }
+#noscript { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 2rem; background: var(--stage); }
 #retry { position: absolute; left: 50%; top: calc(50% + 2.2rem); transform: translateX(-50%); background: var(--panel); }
 #hint {
   position: absolute; left: 1rem; bottom: 0.75rem; right: 1rem;
@@ -168,6 +169,7 @@ a { color: var(--accent); }
 <main id="stage">
   <canvas id="view" role="img" aria-label="3D view of the Tiger I model"></canvas>
   <div id="status" role="status">Loading the model…</div>
+  <noscript><p id="noscript">This viewer needs JavaScript. <a href="../img/tiger.jpg">See a picture of the model</a> instead.</p></noscript>
   <button type="button" id="retry" hidden>Try again</button>
   <div id="hint"><span class="mouse">Drag to orbit, scroll to zoom, right-drag to pan.</span><span class="touch">One finger turns the tank, two fingers zoom and move it.</span> Ground squares are 1 m.</div>
 </main>

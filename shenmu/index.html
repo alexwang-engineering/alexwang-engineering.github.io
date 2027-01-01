@@ -80,6 +80,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 .back{position:fixed;left:20px;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;padding:6px 0;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.7);text-underline-offset:4px}
 @media(max-width:1120px){.back{bottom:auto;top:max(14px,env(safe-area-inset-top))}.hint{top:max(50px,calc(env(safe-area-inset-top) + 36px))}}
 #skip{position:fixed;right:20px;bottom:max(16px,env(safe-area-inset-bottom));background:var(--sumi);z-index:4}
+.nojs{position:fixed;inset:0;z-index:9;margin:0;padding:70px 24px;background:#0c1222}
 #intro.gone{opacity:0;pointer-events:none}
 .veil{display:flex;flex-direction:row-reverse;align-items:center;gap:34px;padding:24px}
 .veil h2{margin:0;writing-mode:vertical-rl;font:800 clamp(64px,11vw,118px)/1 "Shippori Mincho B1",serif;letter-spacing:.18em;color:#fff}
@@ -98,6 +99,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 </head>
 <body>
 <main>
+<noscript><p class="nojs">这个场景需要 JavaScript。This scene needs JavaScript. <a href="../img/shenmu-autumn.jpg">看一张图片 / See a picture</a></p></noscript>
 <a class="back" href="../creative.html#shenmu">回到 Alex Wang 的页面</a>
 <canvas id="c" role="img" aria-label="可环绕旋转的神木三维场景"></canvas>
 <div class="title" id="title"><h1 lang="ja">神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>

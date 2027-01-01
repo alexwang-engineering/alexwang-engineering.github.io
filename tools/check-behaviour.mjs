@@ -388,6 +388,15 @@ await check('the tank can be saved as a picture', async () => {
   })
 })
 
+await check('without JavaScript the 3D pages say what is missing', async () => {
+  for (const path of ['shenmu/', 'tiger/']) {
+    await open(path, async page => {
+      const link = page.locator('noscript a, #noscript a, .nojs a').first()
+      assert.ok(await link.isVisible(), path)
+    }, { javaScriptEnabled: false })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
