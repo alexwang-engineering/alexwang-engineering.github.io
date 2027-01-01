@@ -53,6 +53,8 @@ estates maintenance.
 
 ![At King's: why I chose Engineering with Management, the ReLoop UK group proposal, the storage and order subsystem coursework and the individual project](docs/readme/at-kings.jpg)
 
+My Lancaster degree follows King's, so both degrees sit together before the software.
+
 ### Software I've built
 
 Each project is a full-width band in a colour taken from its own screenshot,
@@ -75,7 +77,8 @@ Controls Dashboard comes first because it grew out of my HS2 placements.
 Below the projects, a strip of three pictures leads to the Outside study page.
 
 ![Outside study strip: the Nebula music player, the Tonight video player and The Sacred Tree, with a button to see all five](docs/readme/outside-strip.jpg)
- The page ends with my Lancaster degree and how to contact me.
+
+The page ends with how to contact me, with a Copy button for the email address.
 A mistyped link shows a 404 page in the same style with links back in.
 
 ## Outside study
