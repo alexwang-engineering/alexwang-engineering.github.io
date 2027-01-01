@@ -145,6 +145,14 @@ await check('a tank model that did not load can be tried again', async () => {
   })
 })
 
+await check('a touch screen gets the touch instructions', async () => {
+  await open('tiger/', async page => {
+    assert.ok(await page.isVisible('.touch'))
+    assert.ok(await page.isHidden('.mouse'))
+    assert.ok((await page.locator('#reset').boundingBox()).height >= 44)
+  }, { ...phone, hasTouch: true, isMobile: true })
+})
+
 // --- end of checks ---
 
 await browser.close()
