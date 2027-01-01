@@ -66,6 +66,18 @@ await check('the list of projects leads to every project', async () => {
   }
 })
 
+await check('the header marks the section on screen', async () => {
+  await open('', async page => {
+    const current = () => page.$$eval('.top nav a[aria-current]', all => all.map(a => a.textContent))
+    assert.deepEqual(await current(), [])
+    for (const [id, label] of [['approach', 'How I work'], ['projects', 'Projects'], ['contact', 'Contact'], ['experience', 'Experience']]) {
+      await page.evaluate(id => document.getElementById(id).scrollIntoView(), id)
+      await page.waitForTimeout(100)
+      assert.deepEqual(await current(), [label])
+    }
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
