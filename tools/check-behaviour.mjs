@@ -78,6 +78,17 @@ await check('the header marks the section on screen', async () => {
   })
 })
 
+await check('the email address can be copied', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async (page, context) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+      await page.click('#copy')
+      await page.waitForFunction(() => document.getElementById('copied').textContent === 'Copied.')
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await page.textContent('.mail'))
+    })
+  }
+})
+
 // --- end of checks ---
 
 await browser.close()
