@@ -319,6 +319,17 @@ await check('the bottom of a page leads back to the top', async () => {
   }
 })
 
+await check('the header on a phone reaches every section and the Outside study page', async () => {
+  await open('', async page => {
+    await page.evaluate(() => document.getElementById('contact').scrollIntoView())
+    await page.waitForFunction(() => document.querySelector('.top nav a[aria-current]')?.textContent === 'Contact')
+    const box = await page.locator('.top nav a[aria-current]').boundingBox()
+    assert.ok(box.x >= 0 && box.x + box.width <= 320, JSON.stringify(box))
+    await page.click('.top nav a[href="creative.html"]')
+    await page.waitForURL(/creative/)
+  }, phone)
+})
+
 // --- end of checks ---
 
 await browser.close()
