@@ -251,6 +251,22 @@ await check('the shrine scene asks twice for a model and then offers to try agai
   })
 })
 
+await check('the keyboard turns and zooms the shrine scene', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    await page.waitForTimeout(500)
+    const at = () => page.evaluate(() => [window.__cam.position.x, window.__cam.position.y, window.__cam.position.z])
+    const a = await at()
+    await page.keyboard.press('ArrowRight')
+    await page.waitForTimeout(500)
+    const b = await at()
+    assert.ok(Math.hypot(b[0] - a[0], b[2] - a[2]) > 2, `${a} ${b}`)
+    await page.keyboard.press('-')
+    await page.waitForTimeout(500)
+    assert.ok(Math.hypot(...await at()) > Math.hypot(...b) + 1)
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

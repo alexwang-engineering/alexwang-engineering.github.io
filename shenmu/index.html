@@ -99,7 +99,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 <a class="back" href="../creative.html#shenmu">回到 Alex Wang 的页面</a>
 <canvas id="c" role="img" aria-label="可环绕旋转的神木三维场景"></canvas>
 <div class="title" id="title"><h1 lang="ja">神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
-<p class="hint" id="hint">拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。</p>
+<p class="hint" id="hint">拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。键盘：方向键转动，+ 和 − 缩放，B 摇铃。</p>
 </main>
 
 <section class="dock" id="dock" aria-label="季节与时间">
@@ -155,7 +155,7 @@ const $=id=>document.getElementById(id);
 const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to night",
 "可环绕旋转的神木三维场景":"3D scene of the sacred tree; drag to turn it",
 "四季与晨昏":"Four seasons, dawn to night",
-"拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。":"Drag to turn around the tree, scroll to zoom. Click the bell in front of the shrine, or the animal under the tree.",
+"拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。键盘：方向键转动，+ 和 − 缩放，B 摇铃。":"Drag to turn around the tree, scroll to zoom. Click the bell in front of the shrine, or the animal under the tree. Keyboard: arrow keys turn, + and − zoom, B rings the bell.",
 "季节与时间":"Season and time",
 "季节":"Season",
 "时辰":"Time of day",
@@ -983,6 +983,15 @@ cv.addEventListener('pointerup',e=>{if(!downXY||intro)return;const d=Math.hypot(
   if(o.userData.pick==='animal'&&o.userData.zoo){o.userData.zoo.jt=now;if(AU.on)tone(900,1500,.18,.05,'sine',0,.3)}
   else if(o.userData.pick==='bell'||o.userData.pick==='shrine'||o.userData.pick==='tree'){bellT=now;blessT=now;bellRing();if(AU.on)setTimeout(()=>{[392,523.25,659.25].forEach((f,i)=>tone(f,0,3.5,.03,'sine',i*.35,.9,0))},500)}});
 let bellT=-99;
+// The same without a mouse: arrow keys turn, + and - zoom, B rings the bell.
+const ringBell=()=>{bellT=blessT=clock.elapsedTime;bellRing()};
+addEventListener('keydown',e=>{if(intro||fly||!ctr.enabled||e.target===sl||e.ctrlKey||e.metaKey||e.altKey)return;
+  const turn={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.08],ArrowDown:[0,.08]}[e.key],zoom={'+':.88,'=':.88,'-':1.14}[e.key];
+  if(e.key==='b'||e.key==='B')return ringBell();if(!turn&&!zoom)return;e.preventDefault();ctr.autoRotate=false;
+  const s=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctr.target));
+  if(turn){s.theta+=turn[0];s.phi=clamp(s.phi+turn[1],Math.max(.05,ctr.minPolarAngle),ctr.maxPolarAngle)}
+  if(zoom)s.radius=clamp(s.radius*zoom,ctr.minDistance,ctr.maxDistance);
+  cam.position.setFromSpherical(s).add(ctr.target)});
 
 /* ================= sizing, quality ================= */
 function size(){const w=innerWidth,h=innerHeight;R.setPixelRatio(PR);R.setSize(w,h,false);rt.setSize(Math.round(w*PR),Math.round(h*PR));postU.res.value.set(Math.round(w*PR),Math.round(h*PR));cam.aspect=w/h;cam.fov=w<h?62:45;cam.updateProjectionMatrix()}
@@ -1029,7 +1038,7 @@ function loop(){
 apply();
 msg.textContent='';$('goSound').disabled=false;$('goQuiet').disabled=false;$('goSound').focus();
 loop();
-if(new URLSearchParams(location.search).has('skip')){startIntro(false);intro.u=1;window.__set=(a,b,c,d,e,f)=>{cam.position.set(a,b,c);ctr.target.set(d,e,f);ctr.autoRotate=false}}
+if(new URLSearchParams(location.search).has('skip')){startIntro(false);intro.u=1;window.__cam=cam;window.__set=(a,b,c,d,e,f)=>{cam.position.set(a,b,c);ctr.target.set(d,e,f);ctr.autoRotate=false}}
 }})();
 </script>
 </body>
