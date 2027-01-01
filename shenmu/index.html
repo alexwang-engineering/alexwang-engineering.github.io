@@ -966,6 +966,8 @@ times.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 $('auto').addEventListener('click',e=>{auto=!auto;e.currentTarget.setAttribute('aria-pressed',auto)});
 $('fx').addEventListener('click',e=>{fxOn=!fxOn;e.currentTarget.setAttribute('aria-pressed',fxOn)});
 $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;AU.on=!AU.on;if(AU.ctx.state==='suspended')AU.ctx.resume();AU.master.gain.setTargetAtTime(AU.on?.9:0,AU.ctx.currentTime,.4);e.currentTarget.setAttribute('aria-pressed',AU.on)});
+// No birdsong from a tab nobody is looking at.
+document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()});
 const HOME={t:V(0,7.6,-1),p:V(21,12.5,39)};
 function flyTo(t,p,dur=1.8){fly={t0:ctr.target.clone(),p0:cam.position.clone(),t1:t,p1:p,u:0,dur};ctr.autoRotate=false}
 look.addEventListener('click',()=>{focus=!focus;
