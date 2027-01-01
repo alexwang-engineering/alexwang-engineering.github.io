@@ -72,8 +72,8 @@ await check('the header marks the section on screen', async () => {
     assert.deepEqual(await current(), [])
     for (const [id, label] of [['approach', 'How I work'], ['projects', 'Projects'], ['contact', 'Contact'], ['experience', 'Experience']]) {
       await page.evaluate(id => document.getElementById(id).scrollIntoView(), id)
-      await page.waitForTimeout(100)
-      assert.deepEqual(await current(), [label])
+      await page.waitForFunction(label => document.querySelector('.top nav a[aria-current]')?.textContent === label, label)
+      assert.equal((await current()).length, 1)
     }
   })
 })
@@ -100,6 +100,107 @@ await check('the tank viewer shows the model, or says why it cannot', async () =
   await page.goto(`${base}tiger/`)
   await page.waitForFunction(() => document.getElementById('status').textContent.includes('cannot show 3D'))
   await context.close()
+})
+
+await check('a phone starts with the smaller tank model', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    assert.equal(await page.textContent('#s-file'), 'Tiger_I_LOD1.glb')
+    assert.equal(await page.getAttribute('[data-lod="1"]', 'aria-pressed'), 'true')
+  }, phone)
+})
+
+await check('the tank can be looked at from every side without a mouse', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    const camera = () => page.evaluate(() => { const v = window.__viewer; const d = v.camera.position.clone().sub(v.controls.target); return [d.x, d.y, d.z, d.length()] })
+    for (const [view, axis, sign] of [['front', 2, 1], ['side', 0, 1], ['back', 2, -1], ['top', 1, 1]]) {
+      await page.focus(`[data-view=${view}]`)
+      await page.keyboard.press('Enter')
+      await page.waitForTimeout(600)
+      const at = await camera()
+      assert.ok(at[axis] * sign > 0.95 * at[3], `${view}: ${at}`)
+    }
+    const before = (await camera())[3]
+    await page.click('[data-zoom="0.8"]')
+    await page.waitForTimeout(300)
+    assert.ok((await camera())[3] < before * 0.9)
+  })
+})
+
+await check('a tank model that did not load can be tried again', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    await page.route('**/*.glb', route => route.abort())
+    await page.click('[data-lod="2"]')
+    await page.waitForFunction(() => document.getElementById('status').textContent === 'Could not load Tiger_I_LOD2.glb.')
+    await page.click('#collision')
+    await page.waitForFunction(() => document.getElementById('collision-note').textContent.startsWith('Could not load'))
+    assert.equal(await page.isChecked('#collision'), false)
+    await page.unroute('**/*.glb')
+    await page.click('#retry')
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    assert.equal(await page.textContent('#s-file'), 'Tiger_I_LOD2.glb')
+    assert.ok(await page.isHidden('#retry'))
+  })
+})
+
+await check('a touch screen gets the touch instructions', async () => {
+  await open('tiger/', async page => {
+    assert.ok(await page.isVisible('.touch'))
+    assert.ok(await page.isHidden('.mouse'))
+    assert.ok((await page.locator('#reset').boundingBox()).height >= 44)
+  }, { ...phone, hasTouch: true, isMobile: true })
+})
+
+await check('the tank turns by itself only when asked', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    const x = () => page.evaluate(() => window.__viewer.camera.position.x)
+    const still = await x()
+    await page.waitForTimeout(400)
+    assert.equal(await x(), still)
+    await page.check('#turn')
+    await page.waitForTimeout(600)
+    assert.notEqual(await x(), still)
+    await page.click('#reset')
+    assert.equal(await page.isChecked('#turn'), false)
+  })
+})
+
+await check('every screenshot opens in full size', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      const [pictures, links] = await page.evaluate(() => [[...document.querySelectorAll('figure img')].map(i => i.getAttribute('src')), [...document.querySelectorAll('.full a')].map(a => a.getAttribute('href'))])
+      assert.deepEqual(links, pictures)
+    })
+  }
+})
+
+await check('the full-size link follows the chosen look of Nebula', async () => {
+  await open('creative.html', async page => {
+    await page.click('[data-img=vinyl]')
+    assert.ok((await page.getAttribute('#neb-full', 'href')).endsWith('img/nebula-vinyl.jpg'))
+  })
+})
+
+await check('a look of Nebula is fetched before its button is pressed', async () => {
+  await open('creative.html', async page => {
+    const [response] = await Promise.all([page.waitForResponse(/nebula-flow.*webp/), page.hover('[data-img=flow]')])
+    assert.ok(response.ok())
+  })
+})
+
+await check('the pages print black on white', async () => {
+  for (const path of ['', 'creative.html']) {
+    await open(path, async page => {
+      await page.emulateMedia({ media: 'print' })
+      assert.equal(await page.$eval('body', b => getComputedStyle(b).backgroundColor), 'rgb(255, 255, 255)')
+      assert.ok(await page.isHidden('.top'))
+      const pale = await page.$$eval('p, li, h1, h2, h3, dd', all => all.filter(e => e.offsetParent && parseInt(getComputedStyle(e).color.slice(4)) > 110).map(e => e.textContent.slice(0, 40)))
+      assert.deepEqual(pale, [])
+    })
+  }
 })
 
 // --- end of checks ---

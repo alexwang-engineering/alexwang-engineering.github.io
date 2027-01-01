@@ -49,6 +49,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.target.copy(HOME.target);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
+controls.autoRotateSpeed = 1.2;
 controls.minDistance = 2.5;
 controls.maxDistance = 40;
 controls.maxPolarAngle = Math.PI * 0.497;
@@ -158,7 +159,8 @@ function loadLod(i) {
       lods[i] = info;
       resolve(info);
     }, (ev) => {
-      if (ev.total) setStatus(`Loading ${MODELS[i].name}… ${Math.round(100 * ev.loaded / ev.total)}%`);
+      // A compressed transfer has no total: say how much has arrived instead of nothing.
+      if (state.lod === i) setStatus(`Loading ${MODELS[i].name}… ${ev.total ? `${Math.round(100 * ev.loaded / ev.total)}%` : `${(ev.loaded / 1e6).toFixed(1)} MB`}`);
     }, (err) => reject(err));
   });
 }
@@ -217,6 +219,7 @@ function showStats() {
 
 async function showLod(i) {
   state.lod = i;
+  $('retry').hidden = true;
   for (const b of document.querySelectorAll('[data-lod]')) b.setAttribute('aria-pressed', String(Number(b.dataset.lod) === i));
   try {
     const info = await loadLod(i);
@@ -227,13 +230,17 @@ async function showLod(i) {
     showStats();
     setStatus('');
   } catch (err) {
-    setStatus(`Could not load ${MODELS[i].name}. Reload the page to try again.`);
+    if (state.lod !== i) return;
+    setStatus(`Could not load ${MODELS[i].name}.`);
+    $('retry').hidden = false;
     console.error(err);
   }
 }
 
 // ----------------------------------------------------------------------------- controls
 for (const b of document.querySelectorAll('[data-lod]')) b.addEventListener('click', () => showLod(Number(b.dataset.lod)));
+
+$('retry').addEventListener('click', () => showLod(state.lod));
 
 $('wire').addEventListener('change', (e) => {
   state.wire = e.target.checked;
@@ -249,9 +256,12 @@ $('collision').addEventListener('change', async (e) => {
     $('collision-note').textContent = state.collision ? `${c.pieces} convex pieces, ${c.tris} triangles` : '';
     applyPose();
   } catch (err) {
-    $('collision-note').textContent = 'Could not load the collision file.';
+    e.target.checked = state.collision = false;   // ticking it again tries again
+    $('collision-note').textContent = 'Could not load the collision file. Tick the box to try again.';
   }
 });
+
+$('turn').addEventListener('change', (e) => { controls.autoRotate = e.target.checked; dirty = true; });
 
 function bindRange(id, key, outId, unit, digits = 0) {
   const el = $(id), out = $(outId);
@@ -267,8 +277,23 @@ bindRange('yaw', 'yaw', 'yaw-out', '°');
 bindRange('elev', 'elev', 'elev-out', '°');
 bindRange('speed', 'speed', 'speed-out', ' km/h');
 
+// The same looks as dragging and scrolling, for the keyboard. The tank faces +Z.
+const VIEWS = { front: [0, 0.12, 1], side: [1, 0.12, 0], back: [0, 0.12, -1], top: [0, 1, 0.001] };
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => {
+  const distance = camera.position.distanceTo(controls.target);
+  camera.position.copy(controls.target.copy(HOME.target)).addScaledVector(new THREE.Vector3(...VIEWS[b.dataset.view]).normalize(), distance);
+  controls.update();
+  dirty = true;
+});
+for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('click', () => {
+  camera.position.sub(controls.target).multiplyScalar(Number(b.dataset.zoom)).add(controls.target);
+  controls.update();   // keeps the distance inside its limits
+  dirty = true;
+});
+
 $('reset').addEventListener('click', () => {
   for (const [id, v] of [['yaw', 0], ['elev', 0], ['speed', 0]]) { $(id).value = v; $(id).dispatchEvent(new Event('input')); }
+  controls.autoRotate = $('turn').checked = false;
   camera.position.copy(HOME.pos);
   controls.target.copy(HOME.target);
   controls.update();
@@ -311,5 +336,7 @@ function frame(now) {
 themeColors();
 resize();
 requestAnimationFrame(frame);
-showLod(0);
+// On a phone, or when the visitor asked to save data, start with the 3.4 MB model instead of the 9.4 MB one.
+const light = window.matchMedia('(max-width: 820px)').matches || navigator.connection?.saveData;
+showLod(light ? 1 : 0);
 window.__viewer = { state, lods, scene, camera, controls, renderer, applyPose, showLod };

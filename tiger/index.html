@@ -98,6 +98,7 @@ header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
   background: var(--panel); color: var(--ink); border: 1px solid var(--line);
   padding: 0.5rem 0.9rem; border-radius: 4px; font-variant-numeric: tabular-nums;
 }
+#retry { position: absolute; left: 50%; top: calc(50% + 2.2rem); transform: translateX(-50%); background: var(--panel); }
 #hint {
   position: absolute; left: 1rem; bottom: 0.75rem; right: 1rem;
   color: var(--muted); font-size: 0.82rem; pointer-events: none;
@@ -125,6 +126,7 @@ button {
 button:hover { border-color: var(--muted); }
 button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
 .lods button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; }
+.views button { align-items: center; }
 .lods b { font: 700 1rem/1 var(--font-display); letter-spacing: 0.03em; }
 .lods span { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 :is(button, input, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -150,6 +152,8 @@ a { color: var(--accent); }
   #stage { height: 68vw; min-height: 280px; max-height: 70vh; }
   aside { border-left: 0; border-top: 1px solid var(--line); overflow-y: visible; }
 }
+.touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .mouse { display: none; } .touch { display: inline; } button, label.check { min-height: 44px; } .range input { min-height: 32px; } }
 .back{font-size:14px;color:var(--muted);margin-right:18px;text-underline-offset:3px}
 </style>
 </head>
@@ -162,25 +166,39 @@ a { color: var(--accent); }
 
 <main id="stage">
   <canvas id="view" role="img" aria-label="3D view of the Tiger I model"></canvas>
-  <div id="status" role="status">Loading Tiger_I.glb…</div>
-  <div id="hint">Drag to orbit, scroll or pinch to zoom, right-drag to pan. Ground squares are 1 m.</div>
+  <div id="status" role="status">Loading the model…</div>
+  <button type="button" id="retry" hidden>Try again</button>
+  <div id="hint"><span class="mouse">Drag to orbit, scroll to zoom, right-drag to pan.</span><span class="touch">One finger turns the tank, two fingers zoom and move it.</span> Ground squares are 1 m.</div>
 </main>
 
 <aside>
   <section aria-labelledby="h-lod">
     <h2 id="h-lod">Level of detail</h2>
     <div class="lods">
-      <button type="button" data-lod="0" aria-pressed="true"><b>LOD0</b><span>15,878 tris</span></button>
-      <button type="button" data-lod="1" aria-pressed="false"><b>LOD1</b><span>5,812 tris</span></button>
-      <button type="button" data-lod="2" aria-pressed="false"><b>LOD2</b><span>1,388 tris</span></button>
+      <button type="button" data-lod="0" aria-pressed="true"><b>LOD0</b><span>15,878 tris, 9.4 MB</span></button>
+      <button type="button" data-lod="1" aria-pressed="false"><b>LOD1</b><span>5,812 tris, 3.4 MB</span></button>
+      <button type="button" data-lod="2" aria-pressed="false"><b>LOD2</b><span>1,388 tris, 1.0 MB</span></button>
     </div>
     <p class="readout">Counted in the loaded file: <strong id="s-tris">–</strong> triangles, <span id="s-nodes">–</span>. File <code id="s-file">Tiger_I.glb</code></p>
+  </section>
+
+  <section aria-labelledby="h-view">
+    <h2 id="h-view">View</h2>
+    <div class="lods views">
+      <button type="button" data-view="front">Front</button>
+      <button type="button" data-view="side">Side</button>
+      <button type="button" data-view="back">Back</button>
+      <button type="button" data-view="top">Top</button>
+      <button type="button" data-zoom="0.8">Closer</button>
+      <button type="button" data-zoom="1.25">Further</button>
+    </div>
   </section>
 
   <section aria-labelledby="h-inspect">
     <h2 id="h-inspect">Inspect</h2>
     <label class="check"><input type="checkbox" id="wire"> Wireframe</label>
     <label class="check"><input type="checkbox" id="collision"> Collision proxies</label>
+    <label class="check"><input type="checkbox" id="turn"> Turn slowly</label>
     <p class="note" id="collision-note"></p>
   </section>
 
