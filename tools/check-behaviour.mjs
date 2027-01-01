@@ -358,6 +358,14 @@ await check('high contrast still shows which look is chosen', async () => {
   })
 })
 
+await check("the scene's first row of controls stays one row", async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    const tops = await page.$$eval('.row1 > .pill', all => all.map(b => Math.round(b.getBoundingClientRect().top)))
+    assert.equal(new Set(tops).size, 1, String(tops))
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

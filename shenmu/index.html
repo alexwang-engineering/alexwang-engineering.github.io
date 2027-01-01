@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}
 .title h1{margin:0;writing-mode:vertical-rl;font:800 56px/1 "Shippori Mincho B1",serif;letter-spacing:.14em;color:#fff}
 .title p{margin:6px 0 0;writing-mode:vertical-rl;font:600 15px/1.9 "Shippori Mincho B1",serif;letter-spacing:.32em;color:rgba(255,255,255,.9)}
 .seal{writing-mode:horizontal-tb;display:grid;place-items:center;width:30px;height:30px;margin-top:8px;border-radius:5px;background:var(--shu);color:#fff;font:800 17px/1 "Shippori Mincho B1",serif;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.hint{position:fixed;left:20px;top:max(20px,env(safe-area-inset-top));max-width:260px;font-size:13px;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(0,0,0,.5);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.hint{position:fixed;left:20px;top:max(20px,env(safe-area-inset-top));max-width:290px;padding:10px 14px;border-radius:12px;background:var(--sumi);font-size:13px;color:rgba(255,255,255,.92);opacity:0;transition:opacity 1.6s ease;pointer-events:none}
 .hint.show{opacity:1}
 @media(max-width:600px){.title h1{font-size:40px}.title p{font-size:13px}.hint{display:none}}
 </style>
@@ -73,7 +73,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 .times button{width:42px;height:40px;border:0;border-radius:9px;background:none;color:var(--soft);font:600 18px "Shippori Mincho B1",serif;cursor:pointer}
 .times button.on{background:rgba(243,237,226,.92);color:#1c1a17}
 .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:600px){.row2{grid-template-columns:1fr}.nowbox{width:100%}#now{font-size:18px}.pill{font-size:12.5px;padding:0 10px}.times{justify-content:space-between}.times button{flex:1}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}.nowbox{width:100%}#now{font-size:18px}#line{white-space:normal}:lang(en) .ticks button:first-child{transform:translateX(-11px)}:lang(en) .ticks button:last-child{transform:translateX(calc(-100% + 11px))}.pill{font-size:12.5px;padding:0 10px}.times{justify-content:space-between}.times button{flex:1}}
 </style>
 <style>
 #intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(18,26,46,.55),rgba(6,9,18,.92));transition:opacity 1.8s ease;z-index:5}
@@ -112,9 +112,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <button type="button" class="pill" id="look" title="镜头靠近这一季的小动物">看看兔子</button>
     <button type="button" class="pill" id="auto" aria-pressed="false">四季流转</button>
     <button type="button" class="pill" id="snd" aria-pressed="false">声音</button>
-    <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
     <button type="button" class="pill" id="moreBtn" aria-expanded="false" aria-controls="more">更多</button>
     <div class="more" id="more" hidden>
+      <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
       <button type="button" class="pill" id="pic">保存图片</button>
       <button type="button" class="pill" id="link">复制这一刻的链接</button>
       <button type="button" class="pill" id="full" aria-pressed="false" hidden>全屏</button>
