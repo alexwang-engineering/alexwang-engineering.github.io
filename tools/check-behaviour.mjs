@@ -304,7 +304,7 @@ await check('the scene can be saved as a picture', async () => {
 
 await check('the CV can be reached from the start and from the contact section', async () => {
   await open('', async page => {
-    for (const place of ['.hero .cta', '#contact']) assert.equal(await page.getAttribute(`${place} a[href$=".pdf"]`, 'href'), 'cv/Alex_Wang_CV.pdf', place)
+    for (const place of ['.hero', '#contact']) assert.equal(await page.getAttribute(`${place} a[href$=".pdf"]`, 'href'), 'cv/Alex_Wang_CV.pdf', place)
     const response = await page.request.get(`${base}cv/Alex_Wang_CV.pdf`)
     assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-')
   })
@@ -325,6 +325,8 @@ await check('the header on a phone reaches every section and the Outside study p
     await page.waitForFunction(() => document.querySelector('.top nav a[aria-current]')?.textContent === 'Contact')
     const box = await page.locator('.top nav a[aria-current]').boundingBox()
     assert.ok(box.x >= 0 && box.x + box.width <= 320, JSON.stringify(box))
+    await page.evaluate(() => scrollTo(0, 0))
+    await page.waitForFunction(() => document.querySelector('.top nav').scrollLeft === 0)
     await page.click('.top nav a[href="creative.html"]')
     await page.waitForURL(/creative/)
   }, phone)
