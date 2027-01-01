@@ -153,6 +153,21 @@ await check('a touch screen gets the touch instructions', async () => {
   }, { ...phone, hasTouch: true, isMobile: true })
 })
 
+await check('the tank turns by itself only when asked', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    const x = () => page.evaluate(() => window.__viewer.camera.position.x)
+    const still = await x()
+    await page.waitForTimeout(400)
+    assert.equal(await x(), still)
+    await page.check('#turn')
+    await page.waitForTimeout(600)
+    assert.notEqual(await x(), still)
+    await page.click('#reset')
+    assert.equal(await page.isChecked('#turn'), false)
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

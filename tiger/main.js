@@ -49,6 +49,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.target.copy(HOME.target);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
+controls.autoRotateSpeed = 1.2;
 controls.minDistance = 2.5;
 controls.maxDistance = 40;
 controls.maxPolarAngle = Math.PI * 0.497;
@@ -260,6 +261,8 @@ $('collision').addEventListener('change', async (e) => {
   }
 });
 
+$('turn').addEventListener('change', (e) => { controls.autoRotate = e.target.checked; dirty = true; });
+
 function bindRange(id, key, outId, unit, digits = 0) {
   const el = $(id), out = $(outId);
   const update = () => {
@@ -290,6 +293,7 @@ for (const b of document.querySelectorAll('[data-zoom]')) b.addEventListener('cl
 
 $('reset').addEventListener('click', () => {
   for (const [id, v] of [['yaw', 0], ['elev', 0], ['speed', 0]]) { $(id).value = v; $(id).dispatchEvent(new Event('input')); }
+  controls.autoRotate = $('turn').checked = false;
   camera.position.copy(HOME.pos);
   controls.target.copy(HOME.target);
   controls.update();
