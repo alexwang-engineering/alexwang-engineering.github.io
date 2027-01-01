@@ -47,9 +47,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/configure-pages@v6
+      # Only what visitors open: not the README pictures, the checks or the workflow files.
+      - name: Collect the site
+        run: mkdir _site && cp -R *.html robots.txt sitemap.xml .nojekyll cv fonts img shenmu tiger _site/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v5
         continue-on-error: true
