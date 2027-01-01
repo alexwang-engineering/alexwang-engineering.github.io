@@ -203,6 +203,21 @@ await check('the pages print black on white', async () => {
   }
 })
 
+await check('the shrine scene speaks English and Chinese', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    assert.equal(await page.textContent('#now'), 'Spring, early morning')
+    const chinese = await page.$$eval('#dock, #intro .txt, #hint, .title p', all => all.flatMap(e => [e.textContent, ...[...e.querySelectorAll('[aria-label],[title]')].map(x => (x.getAttribute('aria-label') || '') + (x.title || ''))]).join(' ').replaceAll('中文', '').match(/[\u4e00-\u9fff]+/g))
+    assert.equal(chinese, null)
+    await page.click('#dock .lang')
+    assert.equal(await page.textContent('#now'), '春天的清晨')
+    assert.equal(await page.textContent('#auto'), '四季流转')
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN')
+  })
+  await open('shenmu/', async page => assert.equal(await page.textContent('#goQuiet'), 'Enter quietly'), { locale: 'en-GB' })
+  await open('shenmu/', async page => assert.equal(await page.textContent('#goQuiet'), '安静进入'), { locale: 'zh-CN' })
+})
+
 // --- end of checks ---
 
 await browser.close()

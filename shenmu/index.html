@@ -83,6 +83,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 .veil .go{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .btn{min-height:46px;padding:0 22px;border-radius:23px;border:1px solid rgba(243,237,226,.35);background:rgba(243,237,226,.08);font-size:15px;cursor:pointer}
 .btn.main{background:var(--paper);color:#1c1a17;border-color:transparent;font-weight:700}
+.btn.plain{background:none;border-color:transparent;min-height:36px;padding:0 22px;text-decoration:underline;text-underline-offset:4px}
+:lang(en) .times button{width:auto;padding:0 9px;font-size:14px}:lang(en) .ticks button{font-size:14px}:lang(en) .title p{letter-spacing:.08em}
 .btn:disabled{opacity:.45;cursor:wait}
 #msg{font-size:13px;color:rgba(243,237,226,.6);margin-top:14px}
 @media(max-width:600px){.veil{flex-direction:column;gap:18px;text-align:center}.veil h2{writing-mode:horizontal-tb}.veil .go{align-items:center}}
@@ -91,7 +93,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 <body>
 <main>
 <canvas id="c" role="img" aria-label="可环绕旋转的神木三维场景"></canvas>
-<div class="title" id="title"><h1>神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
+<div class="title" id="title"><h1 lang="ja">神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
 <p class="hint" id="hint">拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。</p>
 </main>
 
@@ -102,6 +104,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <button type="button" class="pill" id="auto" aria-pressed="false">四季流转</button>
     <button type="button" class="pill" id="snd" aria-pressed="false">声音</button>
     <button type="button" class="pill" id="fx" aria-pressed="true">画意滤镜</button>
+    <button type="button" class="pill lang">English</button>
   </div>
   <div class="row2">
     <div>
@@ -122,12 +125,13 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 
 <div id="intro" role="dialog" aria-label="开场">
   <div class="veil">
-    <h2>神木</h2>
+    <h2 lang="ja">神木</h2>
     <div class="txt">
       <p>云海之上的山顶小社，一棵被注连绳守护的千年古樟。沿着石阶穿过三座鸟居，去看它的四季与晨昏。</p>
       <div class="go">
         <button type="button" class="btn main" id="goSound" disabled>带声音进入</button>
         <button type="button" class="btn" id="goQuiet" disabled>安静进入</button>
+        <button type="button" class="btn plain lang">English</button>
       </div>
       <div id="msg">正在种下神木…</div>
     </div>
@@ -140,8 +144,84 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 <script>
 (async()=>{
 const $=id=>document.getElementById(id);
-const msg=$('msg');
-if(!window.THREE){msg.textContent='3D 库没有加载成功，请刷新页面再试';}else{
+/* Two languages: the page is written in Chinese; EN holds the English for each phrase.
+   Chosen by ?lang=, then the last choice, then the browser's language. */
+const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to night",
+"可环绕旋转的神木三维场景":"3D scene of the sacred tree; drag to turn it",
+"四季与晨昏":"Four seasons, dawn to night",
+"拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。":"Drag to turn around the tree, scroll to zoom. Click the bell in front of the shrine, or the animal under the tree.",
+"季节与时间":"Season and time",
+"季节":"Season",
+"时辰":"Time of day",
+"季节：春、夏、秋、冬":"Season: spring, summer, autumn, winter",
+"镜头靠近这一季的小动物":"Move the camera to this season's animal",
+"镜头回到神木全景":"Move the camera back to the whole tree",
+"四季流转":"Let time pass",
+"声音":"Sound",
+"画意滤镜":"Painted look",
+"朝":"Dawn",
+"昼":"Noon",
+"夕":"Dusk",
+"夜":"Night",
+"清晨":"Early morning",
+"正午":"Noon",
+"黄昏":"Dusk",
+"夜晚":"Night",
+"朝，清晨":"Dawn",
+"昼，正午":"Noon",
+"夕，黄昏":"Dusk",
+"夜，夜晚":"Night",
+"开场":"Opening",
+"云海之上的山顶小社，一棵被注连绳守护的千年古樟。沿着石阶穿过三座鸟居，去看它的四季与晨昏。":"A small shrine on a hilltop above the clouds, and a thousand-year-old camphor tree guarded by a rope of straw. Walk up the steps through three gates and watch its seasons, from dawn to night.",
+"带声音进入":"Enter with sound",
+"安静进入":"Enter quietly",
+"正在种下神木…":"Planting the tree…",
+"3D 库没有加载成功，请刷新页面再试":"The 3D library did not load. Please reload the page.",
+"这台设备的浏览器暂不支持 WebGL":"This browser cannot show 3D graphics (WebGL).",
+"正在雕刻模型":"Carving the models",
+"模型没有加载成功，请刷新页面再试":"The models did not load. Please reload the page.",
+"春":"Spring",
+"夏":"Summer",
+"秋":"Autumn",
+"冬":"Winter",
+"春天":"Spring",
+"夏天":"Summer",
+"秋天":"Autumn",
+"冬天":"Winter",
+"兔子":"the rabbit",
+"小猫":"the cat",
+"狐狸":"the fox",
+"小鸟":"the birds",
+"回到神木":"Back to the tree",
+"看看":"Find ",
+"花瓣落在注连绳上，铃还没有响。":"Petals settle on the rope. The bell has not rung yet.",
+"风把樱花吹过三座鸟居。":"The wind carries blossom through the three gates.",
+"晚霞里，新叶带一点铜红。":"In the evening glow the new leaves turn copper.",
+"灯笼亮起，花影落在石阶上。":"The lanterns are lit, and blossom shadows fall on the steps.",
+"雾从云海里升上来，草尖还挂着露。":"Mist rises from the clouds; there is still dew on the grass.",
+"蝉声很满，树荫很深。":"Cicadas everywhere, and deep shade.",
+"风铃响了一下，暑气退到山下。":"A wind chime rings once and the heat goes down the hill.",
+"萤火虫绕着神木慢慢飞。":"Fireflies drift around the tree.",
+"银杏落了一地金色。":"The ginkgo has covered the ground in gold.",
+"红叶映在洗手的水里。":"Red leaves are mirrored in the washing basin.",
+"红蜻蜓在石阶上打转，天快黑了。":"Red dragonflies circle over the steps. It is almost dark.",
+"虫声四起，月亮挂在杉林上。":"Crickets all around, and the moon above the cedars.",
+"初雪落在注连绳上，四下很静。":"First snow on the rope. Everything is quiet.",
+"神木还绿着，雪压在枝头。":"The tree is still green under the snow.",
+"雪地被夕阳染成淡粉色。":"The sunset turns the snow pale pink.",
+"灯笼照着雪，听得见落雪的声音。":"Lantern light on snow; you can hear it falling."
+};const words=[];
+const asked=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('shenmu-lang')}catch{}
+let en=asked?asked==='en':saved?saved==='en':!/^zh/i.test(navigator.language||'');
+const tr=zh=>en&&EN[zh]||zh;
+const collect=root=>{for(const e of root.querySelectorAll('*')){for(const a of ['aria-label','title'])if(EN[e.getAttribute(a)]){const zh=e.getAttribute(a);words.push(()=>e.setAttribute(a,tr(zh)))}
+  if(e.childNodes.length===1&&EN[e.textContent]&&e.id!=='now'&&e.id!=='line'&&e.id!=='look'&&e.id!=='msg'){const zh=e.textContent;words.push(()=>{e.textContent=tr(zh)})}}};
+const speak=()=>{document.documentElement.lang=en?'en':'zh-CN';document.title=tr('神木 · 四季与晨昏');words.forEach(w=>w());document.querySelectorAll('.lang').forEach(b=>{b.textContent=en?'中文':'English';b.lang=en?'zh-CN':'en'})};
+let redraw=()=>{};
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>{en=!en;try{localStorage.setItem('shenmu-lang',en?'en':'zh')}catch{}speak();redraw()}));
+collect(document.body);speak();
+const msg=$('msg');msg.textContent=tr('正在种下神木…');
+if(!window.THREE){msg.textContent=tr('3D 库没有加载成功，请刷新页面再试');}else{
 
 /* ================= helpers & state ================= */
 let seed=23;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
@@ -188,7 +268,7 @@ const TK={
 
 /* ================= renderer, scene, post ================= */
 const cv=$('c');
-let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});}catch(e){msg.textContent='这台设备的浏览器暂不支持 WebGL';throw e}
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});}catch(e){msg.textContent=tr('这台设备的浏览器暂不支持 WebGL');throw e}
 let PR=Math.min(devicePixelRatio||1,1.5);R.setPixelRatio(PR);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 const S=new THREE.Scene();S.fog=new THREE.FogExp2(0xd6e7ee,.007);
@@ -283,10 +363,10 @@ const snowList=[];
 function snowOn(mesh){if(mesh.parent)mesh.parent.remove(mesh);return mesh}
 /* ================= sculpted models (signed-distance sculpts, vertex painted) ================= */
 const GLB={};let META={};
-{const names=['tree','rabbit','cat','fox','robin','komainu_a','komainu_un','koi_kohaku','koi_yamabuki','koi_sanke','lantern','yukimi','rocks'];let done=0;const tick=()=>{done++;msg.textContent='正在雕刻模型 '+done+' / '+(names.length+1)};
+{const names=['tree','rabbit','cat','fox','robin','komainu_a','komainu_un','koi_kohaku','koi_yamabuki','koi_sanke','lantern','yukimi','rocks'];let done=0;const tick=()=>{done++;msg.textContent=tr('正在雕刻模型')+' '+done+' / '+(names.length+1)};
  const loader=new THREE.GLTFLoader();
  const load=n=>new Promise((res,rej)=>loader.load('models/'+n+'.json',g=>{const parts={};g.scene.traverse(o=>{if(o.isMesh)parts[o.name]=o.geometry});GLB[n]=parts;tick();res()},undefined,rej));
- try{await Promise.all([...names.map(load),fetch('models/meta.json').then(r=>r.json()).then(j=>{META=j;tick()})])}catch(e){msg.textContent='模型没有加载成功，请刷新页面再试';throw e}}
+ try{await Promise.all([...names.map(load),fetch('models/meta.json').then(r=>r.json()).then(j=>{META=j;tick()})])}catch(e){msg.textContent=tr('模型没有加载成功，请刷新页面再试');throw e}}
 const vc=(mul=1,o={})=>enhance(new THREE.MeshToonMaterial({vertexColors:true,gradientMap:grad,color:new THREE.Color(mul,mul,mul)}),o);
 const inkCache={};const inkX=t=>inkCache[t]||(inkCache[t]=(()=>{const m=new THREE.MeshBasicMaterial({color:0x2a2018,side:THREE.BackSide});m.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*'+t.toFixed(4)+';')};m.customProgramCacheKey=()=>'ink'+t;return m})());
 function MM(geo,mat,par,p,sc,r,ink=.01){const o=new THREE.Mesh(geo,mat);if(p)o.position.set(p[0],p[1],p[2]);if(sc)o.scale.set(sc[0],sc[1],sc[2]);if(r)o.rotation.set(r[0],r[1],r[2]);o.castShadow=true;o.receiveShadow=true;par.add(o);
@@ -854,9 +934,9 @@ function apply(){const ds=Math.abs(sCur-lastS)>.0005,dtm=Math.abs(tCur-lastT)>.0
   peakMat.color.copy(mt1.material.color).lerp(seaU.cTop.value,.2);peakTreeMat.color.copy(peakMat.color).multiplyScalar(.6);
   LS(SK.ivy,ivyMat.color);LS(SK.fern,irisLeaf.color);
   if(ds&&Math.abs(sCur-lastInst2)>.004){lastInst2=sCur;setIvy(NS(SK.ivyS));setPond()}
-  const si=Math.round(wrap4(sCur))%4,ti=Math.round(wrap4(tCur))%4;$('line').textContent=LINES[si][ti];
-  $('now').textContent=['春天','夏天','秋天','冬天'][si]+'的'+['清晨','正午','黄昏','夜晚'][ti];
-  if(!focus)look.textContent='看看'+zoo[si].name;
+  const si=Math.round(wrap4(sCur))%4,ti=Math.round(wrap4(tCur))%4;$('line').textContent=tr(LINES[si][ti]);
+  {const a=['春天','夏天','秋天','冬天'][si],b=['清晨','正午','黄昏','夜晚'][ti];$('now').textContent=en?tr(a)+', '+tr(b).toLowerCase():a+'的'+b}
+  if(!focus)look.textContent=tr('看看')+tr(zoo[si].name);
   // The current season and time: highlighted, and pressed for screen readers.
   const mark=(b,on)=>{if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}};
   ticks.querySelectorAll('button').forEach((b,i)=>mark(b,i===si));times.querySelectorAll('button').forEach((b,i)=>mark(b,i===ti));
@@ -865,6 +945,7 @@ function apply(){const ds=Math.abs(sCur-lastS)>.0005,dtm=Math.abs(tCur-lastT)>.0
 /* ================= UI ================= */
 const ticks=$('ticks'),times=$('times'),sl=$('sl'),look=$('look');let focus=false,fly=null,dragging=false;
 ticks.innerHTML=['春','夏','秋','冬'].map((s,i)=>`<button type="button" data-v="${i}" style="left:calc(${i/3} * (100% - 22px) + 11px)" aria-label="${['春天','夏天','秋天','冬天'][i]}" aria-pressed="false">${s}</button>`).join('');
+collect(ticks);speak();redraw=()=>{lastS=-9;apply();if(focus){look.textContent=tr('回到神木');look.title=tr('镜头回到神木全景')}};
 const toward=(cur,k)=>{let d=((k-cur)%4+4)%4;if(d>2)d-=4;return cur+d};
 const stopAuto=()=>{auto=false;$('auto').setAttribute('aria-pressed','false')};
 sl.addEventListener('input',()=>{stopAuto();sCur=wrap4(sCur);if(sCur>3)sCur=sCur>3.5?0:3;sTar=+sl.value});
@@ -877,8 +958,8 @@ $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;A
 const HOME={t:V(0,7.6,-1),p:V(21,12.5,39)};
 function flyTo(t,p,dur=1.8){fly={t0:ctr.target.clone(),p0:cam.position.clone(),t1:t,p1:p,u:0,dur};ctr.autoRotate=false}
 look.addEventListener('click',()=>{focus=!focus;
-  if(focus){const a=animalAt(),d=cam.position.clone().sub(a).setY(0).normalize();flyTo(a.clone().setY(a.y+.55),a.clone().add(d.multiplyScalar(4.4)).setY(a.y+1.9));look.textContent='回到神木';look.title='镜头回到神木全景'}
-  else{flyTo(HOME.t.clone(),HOME.p.clone());look.title='镜头靠近这一季的小动物';lastS=-9}});
+  if(focus){const a=animalAt(),d=cam.position.clone().sub(a).setY(0).normalize();flyTo(a.clone().setY(a.y+.55),a.clone().add(d.multiplyScalar(4.4)).setY(a.y+1.9));look.textContent=tr('回到神木');look.title=tr('镜头回到神木全景')}
+  else{flyTo(HOME.t.clone(),HOME.p.clone());look.title=tr('镜头靠近这一季的小动物');lastS=-9}});
 // click to ring the bell, bless the tree, or startle an animal
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downXY=null;
 cv.addEventListener('pointerdown',e=>{downXY=[e.clientX,e.clientY]});

@@ -32,5 +32,5 @@ export const base = `http://127.0.0.1:${server.address().port}/`
 export const browser = await chromium.launch({
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
   // The 3D pages need WebGL, which a machine without a graphics card only has in software.
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+  args: process.env.CI ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [],
 })
