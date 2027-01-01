@@ -350,6 +350,14 @@ await check('a mistyped address gets a link to what it names', async () => {
   }
 })
 
+await check('high contrast still shows which look is chosen', async () => {
+  await open('creative.html', async page => {
+    await page.emulateMedia({ forcedColors: 'active' })
+    const colour = selector => page.$eval(selector, e => getComputedStyle(e).backgroundColor)
+    assert.notEqual(await colour('.tabs [aria-pressed=true]'), await colour('.tabs [aria-pressed=false]'))
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
