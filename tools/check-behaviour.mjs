@@ -89,6 +89,19 @@ await check('the email address can be copied', async () => {
   }
 })
 
+await check('the tank viewer shows the model, or says why it cannot', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    assert.notEqual(await page.textContent('#m-hull'), '–')
+  })
+  const context = await browser.newContext()
+  const page = await context.newPage()
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => null })
+  await page.goto(`${base}tiger/`)
+  await page.waitForFunction(() => document.getElementById('status').textContent.includes('cannot show 3D'))
+  await context.close()
+})
+
 // --- end of checks ---
 
 await browser.close()

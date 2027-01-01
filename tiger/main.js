@@ -23,7 +23,14 @@ const canvas = $('view');
 const stage = $('stage');
 const statusEl = $('status');
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (err) {
+  // Without this the page said "Loading" for ever.
+  statusEl.innerHTML = 'This browser cannot show 3D graphics (WebGL is off or missing). <a href="../img/tiger.jpg">See a picture of the model</a> instead.';
+  throw err;
+}
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
