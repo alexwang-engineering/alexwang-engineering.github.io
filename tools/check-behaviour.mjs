@@ -368,6 +368,16 @@ await check("the scene's first row of controls stays one row", async () => {
   })
 })
 
+await check('the size check says how far the model is from the real tank', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    for (const row of await page.$$eval('tbody tr', all => all.map(r => [...r.cells].map(c => c.textContent)))) {
+      const mm = Number(row[3].replace('−', '-').replace(' mm', ''))
+      assert.ok(Math.abs(mm - (row[2] - row[1]) * 1000) <= 1, row.join(' '))
+    }
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()

@@ -209,11 +209,12 @@ function showStats() {
   if (!cur) return;
   $('s-tris').textContent = Math.round(cur.tris).toLocaleString('en-GB');
   $('s-nodes').textContent = `${cur.meshes} nodes, ${cur.geoms.size} unique meshes`;
-  $('m-hull').textContent = fmt(cur.size.hull);
-  $('m-gun').textContent = fmt(cur.size.lengthGun);
-  $('m-tracks').textContent = fmt(cur.size.tracks);
-  $('m-width').textContent = fmt(cur.size.width);
-  $('m-height').textContent = fmt(cur.size.height);
+  for (const [id, metres] of Object.entries({ hull: cur.size.hull, gun: cur.size.lengthGun, tracks: cur.size.tracks, width: cur.size.width, height: cur.size.height })) {
+    const cell = $(`m-${id}`);
+    cell.textContent = fmt(metres);
+    const mm = Math.round((metres - Number(cell.previousElementSibling.textContent)) * 1000);
+    $(`d-${id}`).textContent = `${mm > 0 ? '+' : mm < 0 ? '−' : ''}${Math.abs(mm)} mm`;
+  }
   $('s-file').textContent = MODELS[state.lod].name;
 }
 
