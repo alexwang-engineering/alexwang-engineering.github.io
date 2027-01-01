@@ -109,6 +109,37 @@ On a phone the layout becomes one column.
   again; sharper screens and desktops still get the full-size file.
 - Each content page has share-card tags (title, description and a screenshot), and
   `sitemap.xml` lists the site's pages and the apps served under this address.
-- On every push to `main`, GitHub Actions validates the HTML, checks that every
-  image a page points at exists (`tools/check-images.mjs`), and then deploys
-  the site to GitHub Pages.
+- Every screenshot has a link to its full size, both pages print black on white,
+  and the address of each project can be copied from the # beside its name.
+- The 404 page suggests a link when a mistyped address contains the name of
+  something on the site.
+- On every push to `main`, GitHub Actions runs the checks below and then deploys
+  only the site itself to GitHub Pages.
+
+### The 3D pages
+
+- **The Sacred Tree** is in English and Chinese. It starts in the browser's
+  language (`?lang=en` or `?lang=zh` chooses one). `?season=0..3&time=0..3`
+  opens it in a season, from spring to winter, at a time from dawn to night;
+  "Copy a link to this moment" makes such an address. Arrow keys turn the scene,
+  + and − zoom, and B rings the bell.
+- **Tiger I** starts with a smaller model on a phone. Buttons show each side, and
+  the size check lists the difference from the published dimensions.
+
+### Checks
+
+```bash
+npm ci --prefix tools
+npx --prefix tools playwright install chromium
+P="index.html 404.html creative.html shenmu/index.html tiger/index.html"
+npx html-validate@9 $P
+node tools/check-images.mjs $P
+node tools/check-links.mjs $P
+node tools/check-a11y.mjs $P
+node tools/check-behaviour.mjs
+```
+
+`check-links` finds links and sections that do not exist, `check-images` missing
+pictures and wrong sizes, `check-a11y` runs axe at a phone and a desktop width,
+and `check-behaviour` opens the pages and uses them. Set `CHROME_PATH` to use an
+installed browser instead of Playwright's.
