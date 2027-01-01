@@ -158,7 +158,8 @@ function loadLod(i) {
       lods[i] = info;
       resolve(info);
     }, (ev) => {
-      if (ev.total) setStatus(`Loading ${MODELS[i].name}… ${Math.round(100 * ev.loaded / ev.total)}%`);
+      // A compressed transfer has no total: say how much has arrived instead of nothing.
+      if (state.lod === i) setStatus(`Loading ${MODELS[i].name}… ${ev.total ? `${Math.round(100 * ev.loaded / ev.total)}%` : `${(ev.loaded / 1e6).toFixed(1)} MB`}`);
     }, (err) => reject(err));
   });
 }
