@@ -117,6 +117,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
     <div class="more" id="more" hidden>
       <button type="button" class="pill" id="pic">保存图片</button>
       <button type="button" class="pill" id="link">复制这一刻的链接</button>
+      <button type="button" class="pill" id="full" aria-pressed="false" hidden>全屏</button>
       <button type="button" class="pill lang">English</button>
       <span id="said" role="status"></span>
     </div>
@@ -234,7 +235,8 @@ const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to ni
 "链接已复制。":"Link copied.",
 "没能复制链接。":"Could not copy the link.",
 "保存图片":"Save a picture",
-"没能保存图片。":"Could not save the picture."
+"没能保存图片。":"Could not save the picture.",
+"全屏":"Full screen"
 };const words=[];
 const asked=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('shenmu-lang')}catch{}
 let en=asked?asked==='en':saved?saved==='en':!/^zh/i.test(navigator.language||'');
@@ -986,6 +988,8 @@ $('snd').addEventListener('click',e=>{if(!AU.ctx)audioInit();if(!AU.ctx)return;A
 // No birdsong from a tab nobody is looking at.
 document.addEventListener('visibilitychange',()=>{if(!AU.ctx)return;if(document.hidden)AU.ctx.suspend();else if(AU.on)AU.ctx.resume()});
 $('moreBtn').addEventListener('click',e=>{const m=$('more');m.hidden=!m.hidden;e.currentTarget.setAttribute('aria-expanded',!m.hidden)});
+// iPhones have no full screen for pages: the button stays away there.
+if(document.fullscreenEnabled){$('full').hidden=false;$('full').addEventListener('click',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}));document.addEventListener('fullscreenchange',()=>$('full').setAttribute('aria-pressed',!!document.fullscreenElement))}
 let saidT=0;const say=zh=>{$('said').textContent=tr(zh);clearTimeout(saidT);saidT=setTimeout(()=>$('said').textContent='',4000)};
 // ?season=2&time=3 opens the scene at that moment.
 const moment=()=>{const u=new URL(location.pathname,location.href);u.searchParams.set('season',Math.round(wrap4(sTar))%4);u.searchParams.set('time',Math.round(wrap4(tTar))%4);return u.href};
