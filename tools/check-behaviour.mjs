@@ -302,6 +302,14 @@ await check('the scene can be saved as a picture', async () => {
   })
 })
 
+await check('the CV can be reached from the start and from the contact section', async () => {
+  await open('', async page => {
+    for (const place of ['.hero .cta', '#contact']) assert.equal(await page.getAttribute(`${place} a[href$=".pdf"]`, 'href'), 'cv/Alex_Wang_CV.pdf', place)
+    const response = await page.request.get(`${base}cv/Alex_Wang_CV.pdf`)
+    assert.equal((await response.body()).subarray(0, 5).toString(), '%PDF-')
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
