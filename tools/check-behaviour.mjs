@@ -172,9 +172,16 @@ await check('every screenshot opens in full size', async () => {
   for (const path of ['', 'creative.html']) {
     await open(path, async page => {
       const [pictures, links] = await page.evaluate(() => [[...document.querySelectorAll('figure img')].map(i => i.getAttribute('src')), [...document.querySelectorAll('.full a')].map(a => a.getAttribute('href'))])
-      if (links.length) assert.deepEqual(links, pictures)
+      assert.deepEqual(links, pictures)
     })
   }
+})
+
+await check('the full-size link follows the chosen look of Nebula', async () => {
+  await open('creative.html', async page => {
+    await page.click('[data-img=vinyl]')
+    assert.ok((await page.getAttribute('#neb-full', 'href')).endsWith('img/nebula-vinyl.jpg'))
+  })
 })
 
 // --- end of checks ---
