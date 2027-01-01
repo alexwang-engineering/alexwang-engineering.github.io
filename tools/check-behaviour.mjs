@@ -203,6 +203,105 @@ await check('the pages print black on white', async () => {
   }
 })
 
+await check('the shrine scene speaks English and Chinese', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    assert.equal(await page.textContent('#now'), 'Spring, early morning')
+    const chinese = await page.$$eval('#dock, #intro .txt, #hint, .title p', all => all.flatMap(e => [e.textContent, ...[...e.querySelectorAll('[aria-label],[title]')].map(x => (x.getAttribute('aria-label') || '') + (x.title || ''))]).join(' ').replaceAll('中文', '').match(/[\u4e00-\u9fff]+/g))
+    assert.equal(chinese, null)
+    await page.click('#moreBtn')
+    await page.click('#dock .lang')
+    assert.equal(await page.textContent('#now'), '春天的清晨')
+    assert.equal(await page.textContent('#auto'), '四季流转')
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'zh-CN')
+  })
+  await open('shenmu/', async page => assert.equal(await page.textContent('#goQuiet'), 'Enter quietly'), { locale: 'en-GB' })
+  await open('shenmu/', async page => assert.equal(await page.textContent('#goQuiet'), '安静进入'), { locale: 'zh-CN' })
+})
+
+await check('both 3D pages lead back to the place they were opened from', async () => {
+  for (const path of ['shenmu/', 'tiger/']) {
+    await open(path, async page => {
+      await page.click('.back')
+      await page.waitForURL(/creative\.html#(shenmu|tiger)$/)
+    })
+  }
+})
+
+await check('the 3D pages do not wait for fonts from elsewhere', async () => {
+  for (const path of ['shenmu/', 'tiger/']) {
+    const context = await browser.newContext()
+    await context.route(/fonts\.googleapis/, () => {})   // never answers
+    const page = await context.newPage()
+    await page.goto(base + path, { waitUntil: 'commit' })
+    await page.waitForFunction(() => document.querySelector('h1')?.getBoundingClientRect().height > 0 && performance.getEntriesByName('first-contentful-paint').length, null, { timeout: 15000 })
+    await context.close()
+  }
+})
+
+await check('the shrine scene asks twice for a model and then offers to try again', async () => {
+  await open('shenmu/?lang=en', async page => {
+    let asked = 0
+    await page.route('**/fox.json', route => { asked++; return asked === 1 ? route.abort() : route.continue() })
+    await page.reload()
+    await page.waitForFunction(() => !document.getElementById('goQuiet').disabled, null, { timeout: 90000 })
+    assert.equal(asked, 2)
+    await page.route('**/cat.json', route => route.abort())
+    await page.reload()
+    await page.waitForFunction(() => !document.getElementById('again').hidden, null, { timeout: 90000 })
+  })
+})
+
+await check('the keyboard turns and zooms the shrine scene', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    await page.waitForTimeout(500)
+    const at = () => page.evaluate(() => [window.__cam.position.x, window.__cam.position.y, window.__cam.position.z])
+    const a = await at()
+    await page.keyboard.press('ArrowRight')
+    await page.waitForTimeout(500)
+    const b = await at()
+    assert.ok(Math.hypot(b[0] - a[0], b[2] - a[2]) > 2, `${a} ${b}`)
+    await page.keyboard.press('-')
+    await page.waitForTimeout(500)
+    assert.ok(Math.hypot(...await at()) > Math.hypot(...b) + 1)
+  })
+})
+
+await check('the flight up the steps can be skipped', async () => {
+  await open('shenmu/?lang=en', async page => {
+    await page.waitForFunction(() => !document.getElementById('goQuiet').disabled, null, { timeout: 90000 })
+    assert.ok(await page.isHidden('#skip'))
+    await page.click('#goQuiet')
+    await page.click('#skip')
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 4000 })
+    assert.ok(await page.isHidden('#skip'))
+  }, { reducedMotion: 'no-preference' })
+})
+
+await check('a link opens the shrine scene at a season and time', async () => {
+  await open('shenmu/?skip&lang=en&season=2&time=3', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    assert.equal(await page.textContent('#now'), 'Autumn, night')
+    await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.click('#moreBtn')
+    await page.click('#link')
+    await page.waitForFunction(() => document.getElementById('said').textContent === 'Link copied.')
+    assert.ok((await page.evaluate(() => navigator.clipboard.readText())).endsWith('/shenmu/?season=2&time=3'))
+  })
+})
+
+await check('the scene can be saved as a picture', async () => {
+  await open('shenmu/?skip&lang=en', async page => {
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 90000 })
+    await page.click('#moreBtn')
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#pic')])
+    assert.equal(download.suggestedFilename(), 'sacred-tree.png')
+    const { statSync } = await import('node:fs')
+    assert.ok(statSync(await download.path()).size > 100000, 'an empty picture is much smaller')
+  })
+})
+
 // --- end of checks ---
 
 await browser.close()
