@@ -34,7 +34,7 @@ body{font:400 16.5px/1.65 Geist,system-ui,sans-serif;color:var(--ink);background
 .wrap{max-width:1200px;margin:0 auto;padding:0 44px}
 .top{position:sticky;top:0;z-index:5;background:#0b0b0ccc;backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
-.top b{font-weight:500;font-size:15.5px}.top nav{display:flex;gap:28px}
+.me{font-weight:500;font-size:15.5px;text-decoration:none;transition:color .2s}.me:hover{color:var(--gold)}.top nav{display:flex;gap:28px}
 /* Under 375px the five links do not fit: the row scrolls instead of widening the page. The padding keeps focus outlines inside the scroll box. */
 @media (max-width:374px){.top nav{min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px;margin:-6px}.top nav::-webkit-scrollbar{display:none}.top nav.more{-webkit-mask-image:linear-gradient(to left,transparent,#000 36px);mask-image:linear-gradient(to left,transparent,#000 36px)}}
 .top nav a{text-decoration:none;font-size:14.5px;color:var(--soft);transition:color .2s}.top nav a:hover{color:var(--ink)}
@@ -87,7 +87,7 @@ picture{display:contents}picture source{display:none}
 .mail{display:inline-block;font-weight:500;font-size:clamp(28px,5.8vw,88px);letter-spacing:-.055em;line-height:1.05;text-decoration:none;overflow-wrap:anywhere;transition:color .2s}.mail:hover{color:var(--gold)}
 .cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--line);padding-top:18px;font-size:15px}.cl dt{color:var(--soft)}.cl a{text-underline-offset:4px;text-decoration-thickness:1px}
 footer{color:var(--soft);font-size:13.5px;margin-top:64px}
-@media (max-width:900px){.wrap{padding:0 20px}.top b{display:none}.top nav{gap:13px}.top nav a{font-size:13.5px;white-space:nowrap}.top .wrap{height:58px}
+@media (max-width:900px){.wrap{padding:0 20px}.me{display:none}.top nav{gap:13px}.top nav a{font-size:13.5px;white-space:nowrap}.top .wrap{height:58px}
 .hero{padding:56px 0 56px}.hero .cols,.row,.job,.pt,.two{grid-template-columns:1fr;gap:14px}.hero .cols{gap:32px;margin-top:36px}.sec{padding-top:84px}
 .head{display:block}.pintro{text-align:left;margin-top:10px}.chart{padding:8px 20px}
 .prog,.key{display:none}.proglist{display:block}.proglist li{padding:14px 0;border-bottom:1px solid var(--line);margin:0}.proglist li:last-child{border:0}.proglist li::before{display:none}.proglist b{display:block;font-weight:500}.proglist span{color:var(--soft);font-size:14.5px}
@@ -129,7 +129,7 @@ footer a{text-decoration-color:var(--gold);text-decoration-thickness:1px;text-un
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><b>Alex Wang</b><nav aria-label="Sections"><a href="#approach">How I work</a><a href="#experience">Experience</a><a href="#kings">At King's</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="navx" href="creative.html">Creative</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="me" href="#top">Alex Wang</a><nav aria-label="Sections"><a href="#approach">How I work</a><a href="#experience">Experience</a><a href="#kings">At King's</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a class="navx" href="creative.html">Creative</a></nav></div></header>
 <main id="main"><section class="hero"><div class="wrap"><h1>Alex Wang</h1>
 <p class="aka">Jinglong (Alex) Wang</p>
 <div class="cols"><div><p class="lead">I&#x27;ve seen HS2 from both the site and the commercial side. Now I&#x27;m studying Engineering with Management at King&#x27;s College London.</p><p class="intro">On HS2 I measured quantities from drawings, helped prepare RAMS and checked work before concrete pours. At King&#x27;s I was the project manager of a group proposal, and I build my own project controls software. I&#x27;m looking for a 2027 graduate role in project management or project controls.</p><div class="cta"><a class="btn main" href="https://www.linkedin.com/in/AlexWang2005">View LinkedIn profile</a><a class="btn" href="cv/Alex_Wang_CV.pdf">Download CV</a><a class="btn" href="mailto:Alex_wang2005@outlook.com">Email me</a><a class="btn" href="https://github.com/alexwang-engineering">View GitHub</a><a class="btn" href="creative.html">Outside study</a></div></div><dl class="facts"><div><dt>Based in</dt><dd>London, UK</dd></div><div><dt>Studying</dt><dd>MSc Engineering with Management, King&#x27;s College London</dd></div><div><dt>Site experience</dt><dd>Two HS2 placements</dd></div><div><dt>Status</dt><dd>Open to 2027 graduate roles</dd></div></dl></div>
