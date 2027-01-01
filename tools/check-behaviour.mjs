@@ -102,6 +102,14 @@ await check('the tank viewer shows the model, or says why it cannot', async () =
   await context.close()
 })
 
+await check('a phone starts with the smaller tank model', async () => {
+  await open('tiger/', async page => {
+    await page.waitForFunction(() => document.getElementById('status').hidden, null, { timeout: 60000 })
+    assert.equal(await page.textContent('#s-file'), 'Tiger_I_LOD1.glb')
+    assert.equal(await page.getAttribute('[data-lod="1"]', 'aria-pressed'), 'true')
+  }, phone)
+})
+
 // --- end of checks ---
 
 await browser.close()

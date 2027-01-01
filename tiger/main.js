@@ -311,5 +311,7 @@ function frame(now) {
 themeColors();
 resize();
 requestAnimationFrame(frame);
-showLod(0);
+// On a phone, or when the visitor asked to save data, start with the 3.4 MB model instead of the 9.4 MB one.
+const light = window.matchMedia('(max-width: 820px)').matches || navigator.connection?.saveData;
+showLod(light ? 1 : 0);
 window.__viewer = { state, lods, scene, camera, controls, renderer, applyPose, showLod };
