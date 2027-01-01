@@ -78,6 +78,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 #intro{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 60%,rgba(18,26,46,.55),rgba(6,9,18,.92));transition:opacity 1.8s ease;z-index:5}
 .back{position:fixed;left:20px;bottom:max(16px,env(safe-area-inset-bottom));z-index:6;padding:6px 0;font-size:13px;color:rgba(255,255,255,.85);text-shadow:0 1px 8px rgba(0,0,0,.7);text-underline-offset:4px}
 @media(max-width:1120px){.back{bottom:auto;top:max(14px,env(safe-area-inset-top))}.hint{top:max(50px,calc(env(safe-area-inset-top) + 36px))}}
+#skip{position:fixed;right:20px;bottom:max(16px,env(safe-area-inset-bottom));background:var(--sumi);z-index:4}
 #intro.gone{opacity:0;pointer-events:none}
 .veil{display:flex;flex-direction:row-reverse;align-items:center;gap:34px;padding:24px}
 .veil h2{margin:0;writing-mode:vertical-rl;font:800 clamp(64px,11vw,118px)/1 "Shippori Mincho B1",serif;letter-spacing:.18em;color:#fff}
@@ -101,6 +102,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--shu);outline-of
 <div class="title" id="title"><h1 lang="ja">神木</h1><div><p>四季与晨昏</p><div class="seal">杜</div></div></div>
 <p class="hint" id="hint">拖动画面环绕神木，滚轮缩放。点一下祠前的铃铛，或者树下的小动物。键盘：方向键转动，+ 和 − 缩放，B 摇铃。</p>
 </main>
+
+<button type="button" class="btn" id="skip" hidden>跳过飞行</button>
 
 <section class="dock" id="dock" aria-label="季节与时间">
   <div class="row1">
@@ -217,7 +220,8 @@ const EN={"神木 · 四季与晨昏":"The Sacred Tree: four seasons, dawn to ni
 "雪地被夕阳染成淡粉色。":"The sunset turns the snow pale pink.",
 "灯笼照着雪，听得见落雪的声音。":"Lantern light on snow; you can hear it falling.",
 "回到 Alex Wang 的页面":"Back to Alex Wang's page",
-"再试一次":"Try again"
+"再试一次":"Try again",
+"跳过飞行":"Skip the flight"
 };const words=[];
 const asked=new URLSearchParams(location.search).get('lang');let saved=null;try{saved=localStorage.getItem('shenmu-lang')}catch{}
 let en=asked?asked==='en':saved?saved==='en':!/^zh/i.test(navigator.language||'');
@@ -1003,11 +1007,12 @@ const camPath=new THREE.CatmullRomCurve3([V(0,-6.6,56),V(0,-6.2,44),V(0,-4.4,34)
 const tgtPath=new THREE.CatmullRomCurve3([V(0,-4,30),V(0,-2,22),V(0,1,14),V(0,4,6),V(0,7,0),V(0,8.5,-2),V(0,8.5,-2),HOME.t.clone()]);
 let intro=null;const DUR=reduce?.01:15;
 function startIntro(withSound){$('intro').classList.add('gone');if(withSound){audioInit();if(AU.ctx){AU.on=true;AU.ctx.resume();AU.master.gain.setTargetAtTime(.9,AU.ctx.currentTime,1.2);$('snd').setAttribute('aria-pressed','true')}}
-  intro={u:0,speed:1};setTimeout(()=>$('title').classList.add('show'),1200)}
-function endIntro(){intro=null;cam.position.copy(HOME.p);ctr.target.copy(HOME.t);ctr.enabled=true;ctr.autoRotate=!reduce;$('dock').classList.add('show');$('hint').classList.add('show');setTimeout(()=>$('hint').classList.remove('show'),9000)}
+  intro={u:0,speed:1};$('skip').hidden=reduce;setTimeout(()=>$('title').classList.add('show'),1200)}
+function endIntro(){intro=null;const had=document.activeElement===$('skip');$('skip').hidden=true;if(had)look.focus();cam.position.copy(HOME.p);ctr.target.copy(HOME.t);ctr.enabled=true;ctr.autoRotate=!reduce;$('dock').classList.add('show');$('hint').classList.add('show');setTimeout(()=>$('hint').classList.remove('show'),9000)}
 ['pointerdown','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>{if(intro&&intro.u>.04)intro.speed=7},{passive:true}));
 let idleT=0;const wake=()=>{idleT=performance.now();$('dock').classList.remove('rest')};['pointermove','pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,wake,{passive:true}));
 setInterval(()=>{const d=$('dock');if(d.classList.contains('show')&&!d.matches(':hover')&&!d.contains(document.activeElement)&&performance.now()-idleT>6000)d.classList.add('rest')},1000);
+$('skip').addEventListener('click',()=>{if(intro)intro.u=1});
 $('goSound').addEventListener('click',()=>startIntro(true));$('goQuiet').addEventListener('click',()=>startIntro(false));
 
 /* ================= loop ================= */

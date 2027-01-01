@@ -267,6 +267,17 @@ await check('the keyboard turns and zooms the shrine scene', async () => {
   })
 })
 
+await check('the flight up the steps can be skipped', async () => {
+  await open('shenmu/?lang=en', async page => {
+    await page.waitForFunction(() => !document.getElementById('goQuiet').disabled, null, { timeout: 90000 })
+    assert.ok(await page.isHidden('#skip'))
+    await page.click('#goQuiet')
+    await page.click('#skip')
+    await page.waitForFunction(() => document.getElementById('dock').classList.contains('show'), null, { timeout: 4000 })
+    assert.ok(await page.isHidden('#skip'))
+  }, { reducedMotion: 'no-preference' })
+})
+
 // --- end of checks ---
 
 await browser.close()
