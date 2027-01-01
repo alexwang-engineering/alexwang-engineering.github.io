@@ -58,7 +58,6 @@ await check('the email address stays on one line', async () => {
 await check('the list of projects leads to every project', async () => {
   for (const path of ['', 'creative.html']) {
     await open(path, async page => {
-      if (!await page.$('.jump')) return
       assert.deepEqual(await page.$$eval('.jump a', all => all.map(a => a.hash.slice(1))), await page.$$eval('.proj', all => all.map(p => p.id)))
       await page.click('.jump li:last-child a')
       const [top, header] = await page.evaluate(() => [document.querySelector('.proj:last-of-type .ph').getBoundingClientRect().top, document.querySelector('.top').getBoundingClientRect().bottom])
